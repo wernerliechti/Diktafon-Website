@@ -1,0 +1,16 @@
+---
+// Figma component "Check item": red check and Body/M text. Use inside a <ul>.
+// Long items wrap; the check stays aligned with the first line.
+import check from '../assets/icons/check.svg?url';
+
+interface Props {
+  /** "dark" for white text on the dark background. */
+  tone?: 'light' | 'dark';
+}
+const { tone = 'light' } = Astro.props;
+---
+
+<li class:list={['flex items-start gap-2.5 text-body-m', tone === 'dark' ? 'text-inverse/85' : 'text-primary']}>
+  <img src={check} alt="" width="20" height="20" class="mt-[3px] size-5 shrink-0" />
+  <span><slot /></span>
+</li>

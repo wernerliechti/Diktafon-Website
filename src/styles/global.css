@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/*
+  Design tokens from the Figma file "Dictaphone", page "Website"
+  (variables and text styles in "Components · Website").
+  Change a value here and every page follows.
+*/
+@theme {
+  /* Colours: Figma variable in the comment */
+  --color-cream: #f5efe8;       /* color/bg/cream */
+  --color-tint: #fbe6df;        /* color/bg/tint */
+  --color-dark: #141414;        /* color/bg/dark */
+  --color-brand-red: #d93a1f;   /* color/brand/red */
+  --color-primary: #161412;     /* color/text/primary */
+  --color-secondary: #6b635d;   /* color/text/secondary */
+  --color-inverse: #ffffff;     /* color/text/inverse */
+  --color-border: #e6dcd2;      /* color/border */
+
+  /* Text styles: size, line height, letter spacing, weight */
+  --text-display: 5.75rem;      /* Display/H1: 92px */
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 800;
+
+  --text-display-m: 2.75rem;    /* Mobile/Display H1: 44px */
+  --text-display-m--line-height: 1;
+  --text-display-m--letter-spacing: -0.03em;
+  --text-display-m--font-weight: 800;
+
+  --text-h2: 3.75rem;           /* Heading/H2: 60px */
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 800;
+
+  --text-h2-m: 2rem;            /* Mobile/Heading H2: 32px */
+  --text-h2-m--line-height: 1.05;
+  --text-h2-m--letter-spacing: -0.02em;
+  --text-h2-m--font-weight: 800;
+
+  --text-h3: 2.5rem;            /* Heading/H3: 40px */
+  --text-h3--line-height: 1.1;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h3--font-weight: 800;
+
+  --text-h3-m: 1.625rem;        /* Mobile/Heading H3: 26px */
+  --text-h3-m--line-height: 1.1;
+  --text-h3-m--letter-spacing: -0.015em;
+  --text-h3-m--font-weight: 800;
+
+  --text-h4: 1.375rem;          /* Heading/H4: 22px */
+  --text-h4--line-height: 1.25;
+  --text-h4--font-weight: 700;
+
+  --text-price: 3.5rem;         /* Label/Price: 56px */
+  --text-price--line-height: 1;
+  --text-price--letter-spacing: -0.02em;
+  --text-price--font-weight: 800;
+
+  --text-chip: 1.25rem;         /* Label/Chip: 20px */
+  --text-chip--line-height: 1.2;
+  --text-chip--font-weight: 600;
+
+  --text-body-l: 1.25rem;       /* Body/L: 20px */
+  --text-body-l--line-height: 1.55;
+  --text-body-m: 1.0625rem;     /* Body/M: 17px */
+  --text-body-m--line-height: 1.55;
+  --text-body-s: 0.9375rem;     /* Body/S: 15px */
+  --text-body-s--line-height: 1.5;
+
+  --text-nav: 1rem;             /* Label/Nav: 16px */
+  --text-nav--line-height: 1.2;
+  --text-nav--font-weight: 500;
+  --text-button: 1rem;          /* Label/Button: 16px */
+  --text-button--line-height: 1.2;
+  --text-button--font-weight: 600;
+
+  --text-eyebrow: 0.875rem;     /* Label/Eyebrow: 14px, uppercase */
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.08em;
+  --text-eyebrow--font-weight: 600;
+  --text-eyebrow-m: 0.75rem;    /* Mobile/Eyebrow: 12px, uppercase */
+  --text-eyebrow-m--line-height: 1.2;
+  --text-eyebrow-m--letter-spacing: 0.08em;
+  --text-eyebrow-m--font-weight: 600;
+}
+
+/* Fonts come from astro.config.mjs (self-hosted). */
+@theme inline {
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-inter);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-primary);
+    /* Anchor jumps stop below the sticky header. */
+    scroll-padding-top: 68px;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (width >= 64rem) {
+    html { scroll-padding-top: 94px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* The open mobile menu locks the page behind it. */
+  html:has(#mobile-menu:popover-open) {
+    overflow: hidden;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-red);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Page width: 20px side padding on phones, 120px on wide screens, 1440px max. */
+  .wrap {
+    margin-inline: auto;
+    max-width: 1440px;
+    padding-inline: 20px;
+  }
+  @media (width >= 48rem) {
+    .wrap { padding-inline: 40px; }
+  }
+  @media (width >= 80rem) {
+    .wrap { padding-inline: 120px; }
+  }
+}

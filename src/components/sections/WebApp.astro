@@ -1,0 +1,374 @@
+---
+// Figma: "Web app" (Desktop 19:1331, Mobile 42:4358). Anchor #desktop.
+// Four rows (copy + browser windows with web-app screens) and three points.
+// Phones: the visual comes first, in a card that crops the window.
+// Desktop (from lg): copy and visual side by side, alternating sides.
+import SectionHeader from '../SectionHeader.astro';
+import CheckItem from '../CheckItem.astro';
+import WebAppWindow from './WebAppWindow.astro';
+import contactsScreen from '../../assets/sections/web-app/contacts.png';
+import familyScreen from '../../assets/sections/web-app/network-family.png';
+import socialScreen from '../../assets/sections/web-app/network-social.png';
+import dashboardScreen from '../../assets/sections/web-app/network-dashboard.png';
+import reviewScreen from '../../assets/sections/web-app/review.png';
+import keyboardIcon from '../../assets/icons/keyboard.svg?url';
+import cardIcon from '../../assets/icons/card.svg?url';
+import webIcon from '../../assets/icons/web.svg?url';
+import { ANCHORS } from '../../config';
+
+// Shared classes for the copy column of each row.
+const eyebrow = 'text-eyebrow-m text-brand-red uppercase lg:text-eyebrow';
+const heading = 'font-display text-h3-m text-inverse lg:text-h3';
+const body = 'text-body-m text-inverse/72 lg:text-body-l';
+// Check items: white as in Figma; on phones 15px with the check top-aligned.
+const checks =
+  'flex flex-col gap-2.5 lg:gap-3 [&>li]:text-inverse max-lg:[&>li]:text-[15px] max-lg:[&>li>img]:mt-0';
+---
+
+<section id={ANCHORS.desktop} class="bg-dark">
+  <div class="wrap py-16 lg:py-32">
+    <SectionHeader
+      eyebrow="On your desktop · Pro & Unlimited"
+      tone="dark"
+      introWidth={760}
+      class="max-lg:mx-auto max-lg:max-w-[600px]"
+    >
+      Your whole network <br class="max-lg:hidden" />on the big screen.
+      <Fragment slot="intro">
+        The web dashboard is where you plan, clean up and see the big picture.{' '}
+        <span class="max-lg:hidden">Built for keyboard and mouse, in</span><span class="lg:hidden">In</span> sync with
+        your phone.
+      </Fragment>
+    </SectionHeader>
+
+    <div class="rows mt-12 flex flex-col gap-12 lg:mt-[120px] lg:gap-[120px]">
+      <!-- Contacts workspace: copy left, window right -->
+      <div class="row">
+        <div class="copy">
+          <p class={eyebrow}>Contacts workspace</p>
+          <h3 class={heading}>Every contact,<br />one keystroke away.</h3>
+          <p class={body}>
+            List on the left, details on the right. Edit in place<span class="max-lg:hidden"
+              >, select many at once</span
+            > and undo anything.
+          </p>
+          <ul class={checks}>
+            <CheckItem tone="dark">N for new, E to edit, / to search</CheckItem>
+            <CheckItem tone="dark">Tag, merge or delete in bulk</CheckItem>
+            <CheckItem tone="dark">Needs attention shows who to call next</CheckItem>
+          </ul>
+        </div>
+        <div class="visual">
+          <div class="stage stage-440">
+            <WebAppWindow
+              class="win-main"
+              url="app.diktafon.ch/contacts"
+              image={contactsScreen}
+              alt="Contacts workspace in the Diktafon web app: the contact list on the left, Alina Brunner's profile with birthday, circle, contact details and meeting notes on the right."
+              desktopWidth={720}
+              mobileWidth={560}
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Network views: two windows left, copy right -->
+      <div class="row row-flip">
+        <div class="copy">
+          <p class={eyebrow}>Network views</p>
+          <h3 class={heading}>See how everyone<br />is connected.</h3>
+          <p class={body}>
+            <span class="max-lg:hidden"
+              >Your family tree, circles of closeness, importance and tag groups as interactive graphs. Drag people
+              where they belong.</span
+            ><span class="lg:hidden">Family tree, circles, importance and tag groups as interactive graphs.</span>
+          </p>
+          <ul class={checks}>
+            <CheckItem tone="dark">Build your family tree with drag and drop</CheckItem>
+            <CheckItem tone="dark">Move people between circles</CheckItem>
+            <CheckItem tone="dark">Tag groups as honeycombs</CheckItem>
+          </ul>
+        </div>
+        <div class="visual">
+          <div class="stage stage-480">
+            <WebAppWindow
+              class="win-family"
+              url="app.diktafon.ch/network/family"
+              image={familyScreen}
+              alt="Family view in the Diktafon web app: a family tree with grandparents, parents, partners and children."
+              desktopWidth={600}
+              mobileWidth={440}
+            />
+            <WebAppWindow
+              class="win-social"
+              url="app.diktafon.ch/network/social"
+              image={socialScreen}
+              alt="Social view in the Diktafon web app: contacts arranged in circles of closeness around you, from inner circle to acquaintances."
+              desktopWidth={520}
+              mobileWidth={360}
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard: copy left, window right -->
+      <div class="row">
+        <div class="copy">
+          <p class={eyebrow}>Dashboard</p>
+          <h3 class={heading}>Know how your<br />network is doing.</h3>
+          <p class={body}>
+            <span class="max-lg:hidden"
+              >Key figures and activity over time, profile completeness, top companies and the people who need
+              attention.</span
+            ><span class="lg:hidden">Key figures, activity over time, profile completeness and top companies.</span>
+          </p>
+          <ul class={checks}>
+            <CheckItem tone="dark"
+              >Connections and notes over <span class="max-lg:hidden">7 days to 1 year</span><span class="lg:hidden"
+                >time</span
+              ></CheckItem
+            >
+            <CheckItem tone="dark">Profile completeness at a glance</CheckItem>
+            <CheckItem tone="dark">Top companies and gender split</CheckItem>
+          </ul>
+        </div>
+        <div class="visual">
+          <div class="stage stage-440">
+            <WebAppWindow
+              class="win-main"
+              url="app.diktafon.ch/network"
+              image={dashboardScreen}
+              alt="Network dashboard in the Diktafon web app: connections, meeting notes, activity charts, profile completeness, top companies and gender split."
+              desktopWidth={720}
+              mobileWidth={560}
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Review: window left, copy right -->
+      <div class="row row-flip">
+        <div class="copy">
+          <p class={eyebrow}>Review</p>
+          <h3 class={heading}>Fill the gaps,<br />one contact at a time.</h3>
+          <p class={body}>
+            <span class="max-lg:hidden"
+              >Review shows the barest profiles first. Collect points, hit your daily goal and pick up on any
+              device.</span
+            ><span class="lg:hidden">The barest profiles first. Collect points and hit your daily goal.</span>
+          </p>
+          <ul class={checks}>
+            <CheckItem tone="dark">Daily goal and points</CheckItem>
+            <CheckItem tone="dark">Enter saves and opens the next contact</CheckItem>
+            <CheckItem tone="dark">Progress syncs across devices</CheckItem>
+          </ul>
+        </div>
+        <div class="visual">
+          <div class="stage stage-440">
+            <WebAppWindow
+              class="win-main"
+              url="app.diktafon.ch/review"
+              image={reviewScreen}
+              alt="Review mode in the Diktafon web app: Anna Meier's profile with the missing fields to fill in, the daily goal, points and network completeness."
+              desktopWidth={720}
+              mobileWidth={560}
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Three smaller points -->
+      <ul class="flex flex-col gap-3 lg:grid lg:grid-cols-3 lg:gap-6">
+        <li class="point">
+          <span class="point-tile"><img src={keyboardIcon} alt="" width="24" height="24" /></span>
+          <div class="flex flex-col gap-1 lg:gap-3">
+            <h3 class="font-display text-h4 text-inverse">Keyboard first</h3>
+            <p class="text-body-s text-inverse/70 lg:text-body-m">
+              N adds a note, C marks contacted, S snoozes, D closes a follow-up.
+            </p>
+          </div>
+        </li>
+        <li class="point">
+          <span class="point-tile"><img src={cardIcon} alt="" width="24" height="24" /></span>
+          <div class="flex flex-col gap-1 lg:gap-3">
+            <h3 class="font-display text-h4 text-inverse">Card scan by upload</h3>
+            <p class="text-body-s text-inverse/70 lg:text-body-m">
+              Drag and drop, paste or upload a business card<span class="max-lg:hidden"
+                >, and review only what needs a decision</span
+              >.
+            </p>
+          </div>
+        </li>
+        <li class="point">
+          <span class="point-tile"><img src={webIcon} alt="" width="24" height="24" /></span>
+          <div class="flex flex-col gap-1 lg:gap-3">
+            <h3 class="font-display text-h4 text-inverse">Made for the browser</h3>
+            <p class="text-body-s text-inverse/70 lg:text-body-m">
+              Every page and <span class="max-lg:hidden">every </span>contact has its own link. Back and forward just
+              work.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Phones: one column, at most 600px wide (tablets), visual first. */
+  .rows {
+    max-width: 600px;
+    margin-inline: auto;
+  }
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .visual {
+    order: -1;
+    container-type: inline-size;
+  }
+
+  /* Visual card (Figma "Visual", 350 × 260 on a 390 phone). --u is one
+     Figma pixel; the card grows with the column up to 1.6× on tablets. */
+  .stage {
+    --u: calc(min(100cqw, 560px) / 350);
+    position: relative;
+    height: calc(260 * var(--u));
+    overflow: hidden;
+    border-radius: 24px;
+    background: rgb(255 255 255 / 0.06);
+  }
+
+  /* Windows on phones: --bar and --url-w in Figma pixels */
+  .stage :global(.win-main) {
+    --bar: 24;
+    --url-w: 200;
+    left: calc(16 * var(--u));
+    top: calc(20 * var(--u));
+    width: calc(560 * var(--u));
+  }
+  .stage :global(.win-family) {
+    --bar: 24;
+    --url-w: 198;
+    left: calc(16 * var(--u));
+    top: calc(16 * var(--u));
+    width: calc(440 * var(--u));
+  }
+  .stage :global(.win-social) {
+    --bar: 24;
+    --url-w: 162;
+    left: calc(110 * var(--u));
+    top: calc(120 * var(--u));
+    width: calc(360 * var(--u));
+  }
+
+  /* Points (Figma "Desktop points") */
+  .point {
+    display: flex;
+    gap: 14px;
+    padding: 20px;
+    border-radius: 22px;
+    background: rgb(255 255 255 / 0.06);
+  }
+  .point-tile {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--color-brand-red);
+  }
+  .point-tile img {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* ---------- From lg: copy 420px wide, visual up to 720px ---------- */
+  @media (width >= 64rem) {
+    .rows {
+      max-width: none;
+    }
+    .row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+    }
+    .row-flip {
+      flex-direction: row-reverse;
+    }
+    .copy {
+      flex-shrink: 0;
+      width: 420px;
+      gap: 20px;
+    }
+    .visual {
+      order: 0;
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 720px;
+    }
+
+    /* Visual 720 wide; --u is one Figma pixel at 1440. */
+    .stage {
+      --u: calc(100cqw / 720);
+      overflow: visible;
+      border-radius: 0;
+      background: none;
+    }
+    .stage-440 {
+      height: calc(440 * var(--u));
+    }
+    .stage-480 {
+      height: calc(480 * var(--u));
+    }
+
+    .stage :global(.win-main) {
+      --bar: 37;
+      --url-w: 300;
+      left: 0;
+      top: calc(40 * var(--u));
+      width: calc(720 * var(--u));
+    }
+    .stage :global(.win-family) {
+      --bar: 36;
+      --url-w: 252;
+      left: 0;
+      top: 0;
+      width: calc(600 * var(--u));
+    }
+    .stage :global(.win-social) {
+      --bar: 35;
+      --url-w: 218.4;
+      left: calc(200 * var(--u));
+      top: calc(200 * var(--u));
+      width: calc(520 * var(--u));
+    }
+
+    .point {
+      flex-direction: column;
+      gap: 12px;
+      padding: 28px;
+      border-radius: 28px;
+      background: rgb(255 255 255 / 0.05);
+    }
+    .point-tile {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+    }
+    .point-tile img {
+      width: 24px;
+      height: 24px;
+    }
+  }
+</style>

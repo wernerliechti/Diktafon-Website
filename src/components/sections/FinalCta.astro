@@ -1,0 +1,53 @@
+---
+// Figma: "Final CTA" (Desktop 20:1488, Mobile 44:5783).
+// Target of every "Get started free" button on desktop (#get-started).
+// The headline looks like the hero's h1 but is an h2: the page keeps one h1.
+import StoreBadges from '../StoreBadges.astro';
+import Button from '../Button.astro';
+import ringsDesktop from '../../assets/sections/final-cta/rings-desktop.svg?url';
+import ringsMobile from '../../assets/sections/final-cta/rings-mobile.svg?url';
+import { APP_URL } from '../../config';
+---
+
+<section
+  id="get-started"
+  class="relative overflow-hidden bg-brand-red [&_a:focus-visible]:outline-inverse"
+>
+  {/* Closeness rings, centred on the section (Figma frames 390 × 480 and 1440 × 640). */}
+  <img
+    src={ringsMobile}
+    alt=""
+    width="1024"
+    height="480"
+    loading="lazy"
+    class="pointer-events-none absolute top-0 left-1/2 max-w-none -translate-x-1/2 lg:hidden"
+  />
+  <img
+    src={ringsDesktop}
+    alt=""
+    width="1440"
+    height="640"
+    loading="lazy"
+    class="pointer-events-none absolute top-0 left-1/2 hidden max-w-none -translate-x-1/2 lg:block"
+  />
+
+  <div class="wrap relative flex flex-col items-center gap-5 py-[72px] text-center lg:gap-7 lg:py-[140px]">
+    <h2 class="flex flex-col items-center gap-1.5 font-display text-display-m text-inverse lg:gap-2.5 lg:text-display">
+      <span class="whitespace-nowrap">Never forget</span>{' '}
+      <span
+        class="rounded-[14px] bg-primary px-4 pt-px pb-2 whitespace-nowrap lg:rounded-[22px] lg:px-[26px] lg:pt-0.5 lg:pb-3"
+        >a name again.</span
+      >
+    </h2>
+
+    <p class="max-w-[700px] text-body-m text-inverse/90 lg:text-body-l">
+      Start free in under a minute. No account needed.
+    </p>
+
+    <div class="flex flex-col items-center gap-5 lg:flex-row lg:gap-[15px]">
+      <StoreBadges />
+      <Button href={APP_URL} variant="light" external>Open web app</Button>
+    </div>
+  </div>
+</section>
+

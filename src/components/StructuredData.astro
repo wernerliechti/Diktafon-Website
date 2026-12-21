@@ -1,0 +1,78 @@
+---
+// Schema.org data for search engines (JSON-LD): who runs the site, the app
+// with its prices and, if given, the FAQ.
+import { APPSTORE_URL, COMPANY, PLAY_URL, PRICES, SITE_URL } from '../config';
+
+interface Props {
+  faq?: { question: string; answer: string }[];
+}
+const { faq } = Astro.props;
+
+const home = new URL('/', SITE_URL).href;
+const orgId = `${home}#organization`;
+const offer = (name: string, price: number) => ({
+  '@type': 'Offer',
+  name,
+  price: price.toFixed(2),
+  priceCurrency: 'CHF',
+});
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: COMPANY.name,
+    url: home,
+    logo: new URL('/favicon.svg', SITE_URL).href,
+    email: COMPANY.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: COMPANY.street,
+      postalCode: COMPANY.postalCode,
+      addressLocality: COMPANY.city,
+      addressCountry: COMPANY.countryCode,
+    },
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${home}#website`,
+    url: home,
+    name: 'Diktafon',
+    publisher: { '@id': orgId },
+  },
+  {
+    '@type': 'SoftwareApplication',
+    name: 'Diktafon',
+    description:
+      'Personal CRM to remember people: names, conversations, birthdays and relationships. Free on your phone; Pro adds AI voice capture, sync and a web dashboard.',
+    url: home,
+    image: new URL('/og.jpg', SITE_URL).href,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'iOS, Android, Web',
+    downloadUrl: [APPSTORE_URL, PLAY_URL],
+    publisher: { '@id': orgId },
+    offers: [
+      offer('Free', 0),
+      offer('Pro, monthly', PRICES.pro.monthly),
+      offer('Pro, yearly', PRICES.pro.yearly),
+      offer('Unlimited, monthly', PRICES.unlimited.monthly),
+      offer('Unlimited, yearly', PRICES.unlimited.yearly),
+    ],
+  },
+];
+
+if (faq?.length) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  });
+}
+
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />

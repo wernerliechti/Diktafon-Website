@@ -1,0 +1,46 @@
+---
+// Figma: "Import" (Desktop 19:1290, Mobile 43:5678).
+// Five ways to bring contacts in: a row of tiles on desktop, a list of rows
+// (icon left, text right) on phones.
+import SectionHeader from '../SectionHeader.astro';
+import mic from '../../assets/icons/mic.svg?url';
+import card from '../../assets/icons/card.svg?url';
+import link from '../../assets/icons/link-white.svg?url';
+import csv from '../../assets/icons/csv.svg?url';
+import phone from '../../assets/icons/phone.svg?url';
+
+const ways = [
+  { icon: mic, title: 'By voice', pro: true, text: 'Talk, and AI does the typing. Several people at once.' },
+  { icon: card, title: 'Card scan', pro: true, text: 'Scan one card or a whole stack after an event.' },
+  { icon: link, title: 'LinkedIn', pro: false, text: 'All your connections and missing profile photos.' },
+  { icon: csv, title: 'CSV file', pro: false, text: 'Map the fields, optionally enriched by AI.' },
+  { icon: phone, title: 'Phone contacts', pro: false, text: 'A one-time copy with duplicate detection.' },
+];
+---
+
+<section id="import" class="bg-cream py-16 lg:bg-white lg:py-32">
+  <div class="wrap flex flex-col items-center gap-8 lg:gap-16">
+    <SectionHeader eyebrow="Import" introWidth={760}>
+      Bring everyone in.
+      <Fragment slot="intro">Start with the contacts you already have. Diktafon spots duplicates for you.</Fragment>
+    </SectionHeader>
+
+    <ul class="flex w-full flex-col gap-2.5 lg:grid lg:grid-cols-5 lg:gap-5">
+      {
+        ways.map((way) => (
+          <li class="flex items-start gap-3.5 rounded-[20px] bg-white p-4 lg:flex-col lg:rounded-[28px] lg:bg-cream lg:px-5 lg:py-8 xl:px-7">
+            <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-red lg:size-14 lg:rounded-2xl">
+              <img src={way.icon} alt="" width="28" height="28" class="size-[22px] lg:size-7" />
+            </span>
+            <div class="flex min-w-0 flex-col gap-1 lg:gap-3.5">
+              <h3 class="font-display text-[18px] leading-[1.25] font-bold text-primary lg:text-h4">
+                {way.title}{way.pro && <span class="text-brand-red">{' ·\u00a0Pro'}</span>}
+              </h3>
+              <p class="text-body-s text-secondary">{way.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

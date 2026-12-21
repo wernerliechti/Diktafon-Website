@@ -1,0 +1,115 @@
+---
+// Figma "Window / Web / …": a browser window showing a web-app screen.
+// Used by WebApp.astro. All sizes are Figma pixels times --u, which the
+// parent stage sets. The parent also positions the window (left, top,
+// width) and sets --bar (bar height) and --url-w (address field width),
+// both in Figma pixels, for phones and from lg.
+import type { ImageMetadata } from 'astro';
+import ArtImage from '../ArtImage.astro';
+
+interface Props {
+  /** Address shown in the browser bar, e.g. app.diktafon.ch/contacts */
+  url: string;
+  /** Screen export (Figma component at 1440 px wide). */
+  image: ImageMetadata;
+  alt: string;
+  /** Window width on desktop at 1440px, in CSS px (Figma width). */
+  desktopWidth: number;
+  /** Window width on a 390px phone, in CSS px (Figma width). */
+  mobileWidth: number;
+  class?: string;
+}
+const { url, image, alt, desktopWidth, mobileWidth, class: className } = Astro.props;
+---
+
+<div class:list={['window', className]}>
+  <div class="window-bar" aria-hidden="true">
+    <span class="window-dot bg-[#ff5e57]"></span>
+    <span class="window-dot bg-[#ffbd2e]"></span>
+    <span class="window-dot bg-[#29c740]"></span>
+    <span class="window-url">{url}</span>
+  </div>
+  <ArtImage
+    desktop={image}
+    alt={alt}
+    desktopWidth={desktopWidth}
+    mobileWidth={mobileWidth}
+    mobileMaxWidth={Math.round(mobileWidth * 1.6)}
+  />
+</div>
+
+<style>
+  /* Phones and tablets (Figma "Home · Mobile 390") */
+  .window {
+    position: absolute;
+    overflow: hidden;
+    border-radius: calc(10 * var(--u));
+    background: #1c1c1c;
+    box-shadow: 0 calc(16 * var(--u)) calc(40 * var(--u)) #00000080;
+  }
+  /* Figma draws the 1px border on top of the content. */
+  .window::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid #4d4d4d;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .window-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--u));
+    height: calc(var(--bar) * var(--u));
+    padding-left: calc(10 * var(--u));
+    background: #262626;
+  }
+  .window-dot {
+    width: calc(7 * var(--u));
+    height: calc(7 * var(--u));
+    border-radius: 999px;
+  }
+  .window-url {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: calc(var(--url-w) * var(--u));
+    height: calc(15 * var(--u));
+    overflow: hidden;
+    border-radius: calc(8 * var(--u));
+    background: #383838;
+    color: #bfbfbf;
+    font-weight: 500;
+    font-size: calc(8 * var(--u));
+    line-height: calc(15 * var(--u));
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* From lg (Figma "Home · Desktop 1440") */
+  @media (width >= 64rem) {
+    .window {
+      border-radius: calc(14 * var(--u));
+      box-shadow: 0 calc(30 * var(--u)) calc(80 * var(--u)) #0000008c;
+    }
+    .window::after {
+      border-color: #454545;
+    }
+    .window-bar {
+      gap: calc(6 * var(--u));
+      padding-left: calc(14 * var(--u));
+    }
+    .window-dot {
+      width: calc(10 * var(--u));
+      height: calc(10 * var(--u));
+    }
+    .window-url {
+      height: calc(22 * var(--u));
+      border-radius: calc(11 * var(--u));
+      font-size: calc(11 * var(--u));
+      line-height: calc(22 * var(--u));
+    }
+  }
+</style>

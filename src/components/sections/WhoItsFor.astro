@@ -1,0 +1,345 @@
+---
+// Figma: "Who it is for" (Desktop 19:1420, Mobile 42:5666). Anchor #who.
+// A comparison table (Sales CRM, address book, Diktafon) and four use cases.
+import SectionHeader from '../SectionHeader.astro';
+import checkDark from '../../assets/icons/check-dark.svg?url';
+import checkRed from '../../assets/icons/check.svg?url';
+import minus from '../../assets/icons/minus-secondary.svg?url';
+import peopleIcon from '../../assets/icons/people-red.svg?url';
+import trendIcon from '../../assets/icons/trend-red.svg?url';
+import familyIcon from '../../assets/icons/family-red.svg?url';
+import heartIcon from '../../assets/icons/heart-red.svg?url';
+import { ANCHORS } from '../../config';
+
+// Comparison rows. "short" is the shorter label from the phone design.
+// Diktafon has every point, so only the other two columns are listed.
+const rows = [
+  { label: 'Business contacts and companies', short: 'Business contacts', crm: true, book: true },
+  { label: 'Follow-ups and reminders', crm: true, book: false },
+  { label: "Personal details like kids' names and hobbies", short: "Kids' names and hobbies", crm: false, book: false },
+  { label: 'Family tree and relationships', short: 'Family tree', crm: false, book: false },
+  { label: 'Add contacts by voice', crm: false, book: false },
+  { label: 'Free and private on your phone', crm: false, book: true },
+];
+
+const useCases = [
+  {
+    icon: peopleIcon,
+    title: 'Your company',
+    text: 'Clients, partners and colleagues, and who knows whom.',
+    memory: '“Andrin knows the CTO at Orbital Labs”',
+  },
+  {
+    icon: trendIcon,
+    title: 'Sales',
+    text: 'Every intro, every meeting, every follow-up.',
+    memory: '“Send Clara the offer by Friday”',
+  },
+  {
+    icon: familyIcon,
+    title: 'Your family',
+    text: 'Birthdays, the family tree and who married whom.',
+    memory: '“Mia turns 7 on March 3”',
+  },
+  {
+    icon: heartIcon,
+    title: 'Your friends',
+    text: "Their kids' names, their hobbies and what you talked about.",
+    memory: '“Noah, 4, loves dinosaurs”',
+  },
+];
+---
+
+<section id={ANCHORS.who} class="bg-cream">
+  <div class="wrap py-16 lg:py-32">
+    <SectionHeader eyebrow="Who it's for" class="max-lg:mx-auto max-lg:max-w-[600px]">
+      One memory for <br class="max-lg:hidden" />work and life.
+      <Fragment slot="intro">
+        Sales CRMs only care about deals. Address books only store numbers. Diktafon remembers the people behind
+        them<span class="max-lg:hidden">, at work and at home</span>.
+      </Fragment>
+    </SectionHeader>
+
+    <div class="compare">
+      <table>
+        <caption class="sr-only">What a sales CRM, an address book and Diktafon remember</caption>
+        <colgroup>
+          <col />
+          <col class="col-value" />
+          <col class="col-value" />
+          <col class="col-value" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col" class="head-label"><span class="max-lg:sr-only">What it remembers</span></th>
+            <th scope="col" class="head-value">Sales CRM</th>
+            <th scope="col" class="head-value">Address book</th>
+            <th scope="col" class="head-value head-diktafon">Diktafon</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr>
+                <th scope="row">
+                  {row.short ? (
+                    <>
+                      <span class="max-lg:hidden">{row.label}</span>
+                      <span class="lg:hidden">{row.short}</span>
+                    </>
+                  ) : (
+                    row.label
+                  )}
+                </th>
+                <td>
+                  <img src={row.crm ? checkDark : minus} alt={row.crm ? 'Yes' : 'No'} width="24" height="24" />
+                </td>
+                <td>
+                  <img src={row.book ? checkDark : minus} alt={row.book ? 'Yes' : 'No'} width="24" height="24" />
+                </td>
+                <td class="cell-diktafon">
+                  <img src={checkRed} alt="Yes" width="24" height="24" />
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="cases">
+      {
+        useCases.map((useCase) => (
+          <li class="case">
+            <div class="case-head">
+              <span class="case-tile">
+                <img src={useCase.icon} alt="" width="28" height="28" />
+              </span>
+              <h3 class="font-display text-h4 text-primary">{useCase.title}</h3>
+            </div>
+            <p class="case-text text-body-s text-secondary">{useCase.text}</p>
+            <p class="case-memory">{useCase.memory}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* ---------- Phones (Figma "Home · Mobile 390") ---------- */
+  .compare,
+  .cases {
+    max-width: 600px;
+    margin-inline: auto;
+  }
+
+  /* Comparison: white card, value columns 62px wide */
+  .compare {
+    margin-top: 32px;
+    padding: 8px;
+    border-radius: 24px;
+    background: var(--color-inverse);
+  }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .col-value {
+    width: 62px;
+  }
+  th,
+  td {
+    border-bottom: 1px solid var(--color-border);
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .head-label {
+    padding: 12px 10px;
+    text-align: left;
+    vertical-align: top;
+    font-size: var(--text-eyebrow);
+    line-height: var(--text-eyebrow--line-height);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+  }
+  .head-value {
+    padding: 10px 4px;
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 600;
+    text-align: center;
+    vertical-align: middle;
+    color: var(--color-primary);
+  }
+  .head-diktafon {
+    border-radius: 12px 12px 0 0;
+    background: var(--color-brand-red);
+    color: var(--color-inverse);
+  }
+  tbody th {
+    padding: 14px 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 400;
+    text-align: left;
+    vertical-align: middle;
+    color: var(--color-primary);
+  }
+  td {
+    vertical-align: middle;
+  }
+  td img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    margin-inline: auto;
+  }
+  .cell-diktafon {
+    background: var(--color-tint);
+  }
+  tbody tr:last-child .cell-diktafon {
+    border-radius: 0 0 12px 12px;
+  }
+
+  /* Use cases: stacked cards, icon next to the title */
+  .cases {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .case {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 22px;
+    background: var(--color-inverse);
+  }
+  .case-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .case-tile {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--color-tint);
+  }
+  .case-tile img {
+    width: 22px;
+    height: 22px;
+  }
+  .case-memory {
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--color-cream);
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--color-primary);
+  }
+
+  /* Tablets: a little more room for the value columns */
+  @media (width >= 40rem) {
+    .col-value {
+      width: 96px;
+    }
+  }
+
+  /* ---------- From lg (Figma "Home · Desktop 1440") ---------- */
+  @media (width >= 64rem) {
+    .compare,
+    .cases {
+      max-width: none;
+    }
+
+    .compare {
+      margin-top: 56px;
+      padding: 12px;
+      border-radius: 32px;
+    }
+    .col-value {
+      width: 180px;
+    }
+    .head-label {
+      padding: 22px 24px;
+    }
+    .head-value {
+      padding: 20px 16px;
+      font-family: var(--font-display);
+      font-size: var(--text-h4);
+      line-height: var(--text-h4--line-height);
+      font-weight: 700;
+    }
+    .head-diktafon {
+      border-radius: 16px 16px 0 0;
+    }
+    tbody th {
+      padding: 20px 24px;
+      font-size: var(--text-body-m);
+      line-height: var(--text-body-m--line-height);
+    }
+    td img {
+      width: 24px;
+      height: 24px;
+    }
+    tbody tr:last-child .cell-diktafon {
+      border-radius: 0 0 16px 16px;
+    }
+
+    .cases {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .case {
+      gap: 14px;
+      min-height: 328px;
+      padding: 28px;
+      border-radius: 28px;
+    }
+    .case-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .case-tile {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+    }
+    .case-tile img {
+      width: 28px;
+      height: 28px;
+    }
+    /* Figma: spacer between text and memory, at least 29px */
+    .case-text {
+      margin-bottom: 15px;
+    }
+    .case-memory {
+      margin-top: auto;
+      padding: 10px 14px;
+      border-radius: 14px;
+    }
+  }
+
+  /* Wide screens: value columns 220px as in Figma */
+  @media (width >= 80rem) {
+    .col-value {
+      width: 220px;
+    }
+  }
+</style>

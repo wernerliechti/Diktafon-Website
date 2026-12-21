@@ -1,0 +1,26 @@
+---
+// Official App Store and Google Play badges, App Store first (Apple's rule).
+// Same height for both, at least 40px, gap at least a quarter of the height.
+// Desktop opens the store in a new tab; on phones the script removes the
+// target so the store app opens instead.
+import appStore from '../assets/badges/app-store.svg?url';
+import googlePlay from '../assets/badges/google-play.svg?url';
+import { APPSTORE_URL, PLAY_LINK } from '../config';
+
+interface Props {
+  /** "hero": 48.6px on phones, 60px from lg. "small": always 48.6px. */
+  size?: 'hero' | 'small';
+  class?: string;
+}
+const { size = 'hero', class: className } = Astro.props;
+const height = size === 'hero' ? 'h-[48.6px] lg:h-[60px]' : 'h-[48.6px]';
+---
+
+<div class:list={['flex items-center', size === 'hero' ? 'gap-[13px] lg:gap-[15px]' : 'gap-[13px]', className]}>
+  <a href={APPSTORE_URL} target="_blank" rel="noopener" data-store-link class="shrink-0">
+    <img src={appStore} alt="Download on the App Store" width="180" height="60" class:list={[height, 'w-auto']} />
+  </a>
+  <a href={PLAY_LINK} target="_blank" rel="noopener" data-store-link class="shrink-0">
+    <img src={googlePlay} alt="Get it on Google Play" width="202" height="60" class:list={[height, 'w-auto']} />
+  </a>
+</div>

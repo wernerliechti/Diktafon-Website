@@ -1,0 +1,92 @@
+---
+// Figma: "More features" (Desktop 19:1213, Mobile 43:5601).
+// Eight feature tiles. Phones show a shorter text per tile: the parts marked
+// "desktop" are hidden below lg (same words, nothing new on phones).
+import SectionHeader from '../SectionHeader.astro';
+import tree from '../../assets/icons/tree.svg?url';
+import bell from '../../assets/icons/bell.svg?url';
+import event from '../../assets/icons/event-red.svg?url';
+import search from '../../assets/icons/search.svg?url';
+import link from '../../assets/icons/link-red.svg?url';
+import merge from '../../assets/icons/merge.svg?url';
+import gem from '../../assets/icons/gem.svg?url';
+import lock from '../../assets/icons/lock.svg?url';
+
+// A text part is shown everywhere, or only from lg ("desktop").
+type Part = string | { desktop: string };
+
+const tiles: { icon: string; title: string; text: Part[] }[] = [
+  {
+    icon: tree,
+    title: 'Family tree',
+    text: ['Siblings, cousins and more, derived for you.', { desktop: ' With Pro, just say who belongs to your family.' }],
+  },
+  {
+    icon: bell,
+    title: 'Keep in touch',
+    text: [
+      'A rhythm per ',
+      { desktop: 'circle, importance level or ' },
+      'person, with a push reminder',
+      { desktop: ' when it is time' },
+      '.',
+    ],
+  },
+  {
+    icon: event,
+    title: 'Follow-ups',
+    text: ['Dated follow-ups', { desktop: ' like "send the offer"' }, ' so nothing slips', { desktop: ' through' }, '.'],
+  },
+  {
+    icon: search,
+    title: 'Full-text search',
+    text: ['Find people by notes, emails, tags or social handles', { desktop: ', with the match highlighted' }, '.'],
+  },
+  {
+    icon: link,
+    title: 'Social profiles',
+    text: ['LinkedIn, Instagram, X, GitHub and more.', { desktop: ' One tap opens the profile.' }],
+  },
+  {
+    icon: merge,
+    title: 'Duplicates',
+    text: ['Rated sure, likely or possible', { desktop: ', with the reason. Merge or keep apart' }, '.'],
+  },
+  {
+    icon: gem,
+    title: 'Importance levels',
+    text: ['Four levels you name yourself', { desktop: ', like Gold, Silver and Bronze' }, '.'],
+  },
+  {
+    icon: lock,
+    title: 'Private by default',
+    text: ['On the free plan everything stays on your device.', { desktop: ' No account, no ads.' }],
+  },
+];
+---
+
+<section id="more-features" class="bg-white py-16 lg:bg-cream lg:py-32">
+  <div class="wrap flex flex-col items-center gap-8 lg:gap-16">
+    <SectionHeader eyebrow="And there is more">
+      Small details,<br class="max-lg:hidden" />{' '}big difference.
+    </SectionHeader>
+
+    <ul class="grid w-full grid-cols-2 gap-3.5 lg:grid-cols-4 lg:gap-6">
+      {
+        tiles.map((tile) => (
+          <li class="flex flex-col items-start gap-2.5 rounded-[20px] bg-cream px-4 py-[18px] lg:min-h-[250px] lg:gap-3.5 lg:rounded-[28px] lg:bg-white lg:p-7">
+            <span class="flex size-[52px] shrink-0 items-center justify-center rounded-2xl bg-tint">
+              <img src={tile.icon} alt="" width="28" height="28" class="size-7" />
+            </span>
+            <h3 class="font-display text-[17px] leading-[1.25] font-bold text-primary lg:text-h4">{tile.title}</h3>
+            <p class="text-body-s text-secondary">
+              {tile.text.map((part) =>
+                typeof part === 'string' ? part : <span class="max-lg:hidden">{part.desktop}</span>,
+              )}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

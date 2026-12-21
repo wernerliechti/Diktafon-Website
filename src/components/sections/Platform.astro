@@ -1,0 +1,302 @@
+---
+// Figma: "Platform" (Desktop 36:2394, Mobile 41:3593). Two cards: the phone app
+// (cream, Voice Entry screen) and the web dashboard (dark, Network dashboard).
+// Phones show shorter texts; the extra words are desktop-only spans.
+// The mockups are CSS frames around exported screens, as in the hero. On phones
+// they sit on a stage measured in Figma pixels (--u) that grows with the card.
+import { Picture } from 'astro:assets';
+import SectionHeader from '../SectionHeader.astro';
+import check from '../../assets/icons/check.svg?url';
+import phoneScreen from '../../assets/sections/platform/phone-voice-entry.png';
+import webScreen from '../../assets/sections/platform/web-network-dashboard.png';
+
+const card = 'flex flex-col gap-3.5 overflow-hidden rounded-[28px] px-6 pt-7 lg:gap-[22px] lg:rounded-[40px] lg:px-12 lg:pt-12';
+const eyebrow = 'text-eyebrow-m text-brand-red uppercase lg:text-eyebrow';
+const title = 'font-display text-h3-m lg:text-h3';
+const body = 'text-body-s lg:text-body-m';
+const checks = 'flex flex-col gap-2.5 lg:gap-3';
+const item = 'flex items-start gap-2.5 text-[15px]/[1.55] lg:text-body-m';
+const tick = 'size-5 shrink-0 lg:mt-[3px]';
+const desktopOnly = 'hidden lg:inline';
+---
+
+<section id="platform" class="bg-white">
+  <div class="wrap flex flex-col items-center gap-8 py-16 lg:gap-16 lg:py-32">
+    <SectionHeader eyebrow="One memory, two screens">
+      Capture on the go.{' '}<br class="max-lg:hidden" />Organize at your desk.
+      <Fragment slot="intro">
+        Your phone is where you meet people. Your desktop is where you plan<span class={desktopOnly}>, clean up</span
+        >{' '}and see the big picture. With Pro, both stay in sync.
+      </Fragment>
+    </SectionHeader>
+
+    <div class="grid w-full gap-8 lg:grid-cols-2 lg:gap-6">
+      <!-- Card / Capture on your phone -->
+      <div class:list={[card, 'bg-cream']}>
+        <p class={eyebrow}>Android &amp; iPhone · free to start</p>
+        <h3 class:list={[title, 'text-primary']}>Capture on your phone</h3>
+        <p class:list={[body, 'text-secondary']}>
+          Meet someone, talk for a few seconds, and the contact is there.<span class={desktopOnly}
+            >{' '}Fill the gaps whenever you have a minute.</span
+          >
+        </p>
+        <ul class={checks}>
+          <li class:list={[item, 'text-primary']}>
+            <img src={check} alt="" width="20" height="20" class={tick} />
+            <span>Add people by voice<span class={desktopOnly}>, even several at once</span>{' '}(Pro)</span>
+          </li>
+          <li class:list={[item, 'text-primary']}>
+            <img src={check} alt="" width="20" height="20" class={tick} />
+            <span>Scan business cards<span class={desktopOnly}>{' '}after an event</span>{' '}(Pro)</span>
+          </li>
+          <li class:list={[item, 'text-primary']}>
+            <img src={check} alt="" width="20" height="20" class={tick} />
+            <span>Swipe through Cards to complete profiles</span>
+          </li>
+          <li class:list={[item, 'text-primary']}>
+            <img src={check} alt="" width="20" height="20" class={tick} />
+            <span>Reminders for birthdays and follow-ups</span>
+          </li>
+          <li class:list={[item, 'text-primary max-lg:hidden']}>
+            <img src={check} alt="" width="20" height="20" class={tick} />
+            <span>Import from LinkedIn and your phone</span>
+          </li>
+        </ul>
+        <div class="visual">
+          <div class="stage">
+            <div class="phone">
+              <div class="phone-screen">
+                <Picture
+                  src={phoneScreen}
+                  formats={['avif']}
+                  fallbackFormat="webp"
+                  widths={[222, 363, 444, 555, 726]}
+                  sizes="(min-width: 64rem) 363px, (min-width: 34rem) 355px, calc(73.4vw - 65px)"
+                  alt="Diktafon on a phone, adding a contact by voice. The app asks: “Who is it? Say their first and last name.”"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card / Organize on your desktop -->
+      <div class:list={[card, 'bg-dark']}>
+        <p class={eyebrow}>Web dashboard · Pro &amp; Unlimited</p>
+        <h3 class:list={[title, 'text-white']}>Organize on your desktop</h3>
+        <p class:list={[body, 'text-white/70']}>
+          Built for keyboard and mouse.{' '}<span class={desktopOnly}
+            >Work through thousands of contacts and see how everyone is connected.</span
+          ><span class="lg:hidden">See how everyone is connected.</span>
+        </p>
+        <ul class={checks}>
+          <li class:list={[item, 'text-white']}>
+            <img src={check} alt="" width="20" height="20" class={tick} />
+            <span>Needs attention: who to reach out to<span class={desktopOnly}>{' '}and why</span></span>
+          </li>
+          <li class:list={[item, 'text-white']}>
+            <img src={check} alt="" width="20" height="20" class={tick} />
+            <span>Five network views<span class={desktopOnly}>, from family tree to tag groups</span></span>
+          </li>
+          <li class:list={[item, 'text-white']}>
+            <img src={check} alt="" width="20" height="20" class={tick} />
+            <span>Review with{' '}<span class={desktopOnly}>points and{' '}</span>a daily goal</span>
+          </li>
+          <li class:list={[item, 'text-white']}>
+            <img src={check} alt="" width="20" height="20" class={tick} />
+            <span>Bulk edits, duplicates and CSV import</span>
+          </li>
+          <li class:list={[item, 'text-white max-lg:hidden']}>
+            <img src={check} alt="" width="20" height="20" class={tick} />
+            <span>Every page has its own link</span>
+          </li>
+        </ul>
+        <div class="visual">
+          <div class="stage">
+            <div class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+                <span class="browser-url">app.diktafon.ch/network</span>
+              </div>
+              <Picture
+                src={webScreen}
+                formats={['avif']}
+                fallbackFormat="webp"
+                widths={[460, 736, 880, 1200, 1472, 1761]}
+                sizes="(min-width: 64rem) 880px, (min-width: 36rem) 736px, calc(152.3vw - 134px)"
+                alt="Diktafon web dashboard, Network page: 1,248 connections, meeting notes, activity charts, profile completeness and top companies."
+                class="browser-screen"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---------- Visuals on phones and tablets (Figma "Visual", 302 × 300) ---------- */
+  /* --u is one Figma pixel: 1px in a 302px card, growing up to 1.6px on wider cards. */
+  .visual {
+    container-type: inline-size;
+    overflow: hidden;
+  }
+  .stage {
+    --u: calc(min(100cqw, 483.2px) / 302);
+    position: relative;
+    height: calc(300 * var(--u));
+  }
+
+  /* Phone (Figma "Phone / Voice Entry"): mobile frame is the desktop one × 0.611. */
+  .phone {
+    --p: calc(var(--u) * 234.08 / 383.04);
+    position: absolute;
+    left: 50%;
+    top: calc(20 * var(--u));
+    translate: -50% 0;
+    width: calc(383.04 * var(--p));
+    height: calc(833.76 * var(--p));
+    border: calc(1.8 * var(--p)) solid #3b3b3b;
+    border-radius: calc(48.24 * var(--p));
+    background: #0a0a0a;
+    box-shadow: 0 calc(18 * var(--p)) calc(21.6 * var(--p)) #1a0a0559;
+  }
+  /* Offsets are measured from the inside of the phone's border. */
+  .phone-screen {
+    position: absolute;
+    left: calc(8.28 * var(--p));
+    top: calc(11.16 * var(--p));
+    width: calc(362.88 * var(--p));
+    height: calc(807.84 * var(--p));
+    overflow: hidden;
+    border-radius: calc(38.16 * var(--p));
+    background: #111;
+  }
+  .phone-screen :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Browser window (Figma "Window / Web / Network · Dashboard") */
+  .browser {
+    position: absolute;
+    left: 0;
+    top: calc(24 * var(--u));
+    width: calc(460 * var(--u));
+    overflow: hidden;
+    border-radius: calc(10 * var(--u));
+    background: #1c1c1c;
+    box-shadow: 0 calc(16 * var(--u)) calc(40 * var(--u)) #00000066;
+  }
+  /* Figma draws the 1px stroke inside, over the content. */
+  .browser::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid #454545;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .browser-bar {
+    position: relative;
+    height: calc(24 * var(--u));
+    background: #262626;
+  }
+  .dot {
+    position: absolute;
+    top: calc(8.5 * var(--u));
+    width: calc(7 * var(--u));
+    height: calc(7 * var(--u));
+    border-radius: 999px;
+  }
+  .dot-red {
+    left: calc(10 * var(--u));
+    background: #ff5e57;
+  }
+  .dot-yellow {
+    left: calc(21 * var(--u));
+    background: #ffbd2e;
+  }
+  .dot-green {
+    left: calc(32 * var(--u));
+    background: #29c740;
+  }
+  .browser-url {
+    position: absolute;
+    left: 50%;
+    top: calc(4.5 * var(--u));
+    translate: -50% 0;
+    width: calc(207 * var(--u));
+    height: calc(15 * var(--u));
+    border-radius: calc(8 * var(--u));
+    background: #383838;
+    color: #bfbfbf;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: calc(8 * var(--u));
+    line-height: calc(15 * var(--u));
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .browser :global(.browser-screen) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- Desktop (Figma "Two screens", cards 588 × 900) ---------- */
+  /* The visual fills the rest of the card; the card's rounded corner clips the mockups. */
+  @media (width >= 64rem) {
+    .visual {
+      flex: 1;
+      min-height: 473px;
+      overflow: visible;
+    }
+    .stage {
+      --u: 1px;
+      height: auto;
+    }
+
+    .phone {
+      --p: 1px;
+      top: 24px;
+    }
+
+    .browser {
+      top: 36px;
+      width: 880px;
+      border-radius: 14px;
+      box-shadow: 0 30px 80px #0000008c;
+    }
+    .browser-bar {
+      height: 39px;
+    }
+    .dot {
+      top: 14.5px;
+      width: 10px;
+      height: 10px;
+    }
+    .dot-red {
+      left: 14px;
+    }
+    .dot-yellow {
+      left: 30px;
+    }
+    .dot-green {
+      left: 46px;
+    }
+    .browser-url {
+      top: 8.5px;
+      width: 300px;
+      height: 22px;
+      border-radius: 11px;
+      font-size: 11px;
+      line-height: 22px;
+    }
+  }
+</style>

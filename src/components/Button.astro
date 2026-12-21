@@ -1,0 +1,29 @@
+---
+// Figma component "Button": red pill (primary), outlined pill (outline)
+// or white pill (light, for red backgrounds such as the final CTA).
+import type { HTMLAttributes } from 'astro/types';
+import arrowUpRight from '../assets/icons/arrow-up-right.svg?url';
+
+interface Props extends HTMLAttributes<'a'> {
+  variant?: 'primary' | 'outline' | 'light';
+  /** Arrow after the label, as on "Log in". */
+  external?: boolean;
+}
+const { variant = 'primary', external = false, class: className, ...attrs } = Astro.props;
+---
+
+<a
+  {...attrs}
+  class:list={[
+    'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-button whitespace-nowrap transition-colors',
+    {
+      primary: 'bg-brand-red text-inverse hover:bg-[#c2331a]',
+      outline: 'text-primary ring-[1.5px] ring-primary ring-inset hover:bg-primary/5',
+      light: 'bg-inverse text-primary hover:bg-cream',
+    }[variant],
+    className,
+  ]}
+>
+  <slot />
+  {external && <img src={arrowUpRight} alt="" width="18" height="18" class="size-[18px]" />}
+</a>

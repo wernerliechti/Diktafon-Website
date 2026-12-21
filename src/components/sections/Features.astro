@@ -1,0 +1,85 @@
+---
+// Figma: "Features" / "On your phone" (Desktop 18:842, Mobile 41:3949).
+// Five rows (FeaturesRow). On phones the body text is shorter: the extra
+// desktop words sit in max-lg:hidden spans.
+import SectionHeader from '../SectionHeader.astro';
+import FeaturesRow from './FeaturesRow.astro';
+import voiceDesktop from '../../assets/sections/features/voice-desktop.png';
+import voiceMobile from '../../assets/sections/features/voice-mobile.png';
+import contextDesktop from '../../assets/sections/features/context-desktop.png';
+import contextMobile from '../../assets/sections/features/context-mobile.png';
+import cardsDesktop from '../../assets/sections/features/cards-desktop.png';
+import cardsMobile from '../../assets/sections/features/cards-mobile.png';
+import circlesDesktop from '../../assets/sections/features/circles-desktop.png';
+import circlesMobile from '../../assets/sections/features/circles-mobile.png';
+import badgesDesktop from '../../assets/sections/features/badges-desktop.png';
+import badgesMobile from '../../assets/sections/features/badges-mobile.png';
+---
+
+<section id="features" class="bg-white py-16 lg:py-32">
+  <div class="wrap">
+    <SectionHeader eyebrow="On your phone">Your memory,{' '}<br class="max-lg:hidden" />always in your pocket.</SectionHeader>
+
+    <div class="mt-14 flex flex-col gap-14 lg:mt-[120px] lg:gap-[120px]">
+      <FeaturesRow
+        eyebrow="Voice to contact · Pro"
+        title={['Just talk.', 'AI fills in the rest.']}
+        checks={['Name, job, place, date and what you talked about', 'Several people in one recording', 'Asks back when a name is unclear']}
+        desktop={voiceDesktop}
+        mobile={voiceMobile}
+        alt="Diktafon's Voice Entry screen recording a voice note, with the label “Filled in by AI”."
+        visual="right"
+      >
+        Describe who you met the way you would tell a friend. Diktafon <span class="max-lg:hidden">extracts the details and </span>builds a complete contact profile.
+      </FeaturesRow>
+
+      <FeaturesRow
+        eyebrow="Context first"
+        title={['Walk in knowing', "who's who."]}
+        checks={['What you talked about last time', 'Upcoming birthdays', 'When and where you last met']}
+        desktop={contextDesktop}
+        mobile={contextMobile}
+        alt="Contact page of Sophie Lang with her photo, job, relationship and circle, with the label “Birthday in 12 days”."
+        visual="left"
+      >
+        Every contact page opens with what matters right now<span class="max-lg:hidden">, so you never start a conversation from zero</span>.
+      </FeaturesRow>
+
+      <FeaturesRow
+        eyebrow="Cards"
+        title={['Five minutes on the bus.', 'A tidier network.']}
+        checks={['Swipe right to add a meeting note', 'Tag, rate and sort with one gesture', 'A counter shows what is left']}
+        desktop={cardsDesktop}
+        mobile={cardsMobile}
+        alt="Review mode showing one contact card at a time, 12 of 1,248, with the label “Swipe right to add a note”."
+        visual="right"
+      >
+        Swipe through your contacts card by card. Each mode only shows people with missing details.
+      </FeaturesRow>
+
+      <FeaturesRow
+        eyebrow="Circles of closeness"
+        title={['Know who', 'matters most.']}
+        checks={['Five circles of closeness', 'Four importance levels with your own names', 'Set how often you want to stay in touch']}
+        desktop={circlesDesktop}
+        mobile={circlesMobile}
+        alt="Contact card of Clara Baumann pulled up into the Friends circle, with the label “One gesture, done”."
+        visual="left"
+      >
+        Pull a card up to set how close someone is<span class="max-lg:hidden">. Five circles</span><span class="lg:hidden">,</span> from Inner Circle to Acquaintances<span class="max-lg:hidden">, plus four importance levels you name yourself</span>.
+      </FeaturesRow>
+
+      <FeaturesRow
+        eyebrow="Badges"
+        title={['Networking,', 'finally fun.']}
+        checks={['Badges for every win', 'From Iron all the way to Dictatium', 'Your progress at a glance']}
+        desktop={badgesDesktop}
+        mobile={badgesMobile}
+        alt="Badges screen with 29 of 50 tiers collected and the badges closest to their next tier, with the label “Dictatium unlocked!”."
+        visual="right"
+      >
+        Earn badges for every contact, photo and note you add<span class="max-lg:hidden">, and climb from Iron all the way to Dictatium</span>.
+      </FeaturesRow>
+    </div>
+  </div>
+</section>

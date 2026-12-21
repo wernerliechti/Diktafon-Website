@@ -1,0 +1,59 @@
+---
+// Figma: "How it works" (Desktop 18:822, Mobile 41:3926). Three steps on cream.
+// Desktop: number above the text; phones: number beside the text.
+// Phones show a shorter text; the extra words are desktop-only spans.
+import SectionHeader from '../SectionHeader.astro';
+import { ANCHORS } from '../../config';
+
+const step =
+  'flex items-start gap-4 rounded-[22px] bg-white p-5 lg:flex-col lg:gap-[18px] lg:rounded-[32px] lg:px-9 lg:pt-10 lg:pb-11';
+const number =
+  'flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-red font-display text-[20px] leading-normal font-extrabold text-white lg:size-14 lg:text-[26px]';
+// Phones: title and text stacked beside the number. Desktop: one column with the number.
+const text = 'flex min-w-0 flex-1 flex-col gap-1.5 lg:contents';
+const desktopOnly = 'hidden lg:inline';
+---
+
+<section id={ANCHORS.howItWorks} class="bg-cream">
+  <div class="wrap flex flex-col items-center gap-8 py-16 lg:gap-16 lg:py-32">
+    <SectionHeader eyebrow="How it works">
+      Talk for 30 seconds.{' '}<br class="max-lg:hidden" />Remember forever.
+    </SectionHeader>
+
+    <ol class="grid w-full gap-3.5 lg:grid-cols-3 lg:gap-6">
+      <li class={step}>
+        <span class={number} aria-hidden="true">1</span>
+        <div class={text}>
+          <h3 class="font-display text-h4 text-primary">Meet someone</h3>
+          <p class="text-body-s text-secondary lg:text-body-m">
+            At a conference, a dinner or the playground. Keep your phone in your pocket<span class={desktopOnly}
+              >{' '}and enjoy the conversation</span
+            >.
+          </p>
+        </div>
+      </li>
+      <li class={step}>
+        <span class={number} aria-hidden="true">2</span>
+        <div class={text}>
+          <h3 class="font-display text-h4 text-primary">Just talk</h3>
+          <p class="text-body-s text-secondary lg:text-body-m">
+            Afterwards, tell Diktafon who you met in your own words<span class={desktopOnly}
+              >: name, company, birthday and where you met</span
+            >.
+          </p>
+        </div>
+      </li>
+      <li class={step}>
+        <span class={number} aria-hidden="true">3</span>
+        <div class={text}>
+          <h3 class="font-display text-h4 text-primary">Diktafon remembers</h3>
+          <p class="text-body-s text-secondary lg:text-body-m">
+            AI turns it into a{' '}<span class={desktopOnly}>structured{' '}</span>contact. Next time, the{' '}<span
+              class={desktopOnly}>contact{' '}</span
+            >page shows what matters first.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>

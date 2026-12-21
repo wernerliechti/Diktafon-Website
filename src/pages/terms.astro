@@ -1,0 +1,172 @@
+---
+import TextLayout from '../layouts/TextLayout.astro';
+import { COMPANY, PRICES } from '../config';
+
+const mail = `mailto:${COMPANY.email}`;
+---
+
+<TextLayout
+  title="Terms of service | Diktafon"
+  description="Terms for using Diktafon: plans, free trial, subscriptions, cancellation and your data."
+  heading="Terms of service"
+  updated="21 December 2026"
+>
+  <p>
+    These terms apply to the use of Diktafon: the apps for iPhone and Android, the web app at
+    app.diktafon.ch and the related services (together the “service”). The service is provided by{' '}
+    {COMPANY.name}, {COMPANY.street}, {COMPANY.postalCode} {COMPANY.city}, {COMPANY.country} (“we”). By using
+    the service, you accept these terms.
+  </p>
+
+  <h2>1. The service</h2>
+  <p>
+    Diktafon helps you remember people: contacts, conversations, relationships and when to get in touch
+    again. The features of each plan are described on <a href="/#pricing">diktafon.ch</a> and in the app.
+    We continue to develop the service and may change, add or remove features. We will not remove
+    features that are an essential part of a paid plan during a paid billing period.
+  </p>
+
+  <h2>2. Plans</h2>
+  <ul>
+    <li>
+      <strong>Free:</strong> the phone app without an account. Your data is stored only on your device.
+      No AI features, no sync, no web app.
+    </li>
+    <li>
+      <strong>Pro:</strong> CHF {PRICES.pro.monthly} per month or CHF {PRICES.pro.yearly} per year. Up to
+      1,000 contacts, 100 AI actions per month, sync and backup across devices, and the web app.
+    </li>
+    <li>
+      <strong>Unlimited:</strong> CHF {PRICES.unlimited.monthly} per month or CHF {PRICES.unlimited.yearly}{' '}
+      per year. Unlimited contacts and AI actions under a fair use policy (section 5), sync and backup, and
+      the web app.
+    </li>
+  </ul>
+  <p>
+    Prices are in Swiss francs. In the App Store and Google Play, Apple and Google may show prices in your
+    local currency; the price shown at the time of purchase applies.
+  </p>
+
+  <h2>3. Account</h2>
+  <p>
+    Pro and Unlimited require an account. You must provide a valid email address and keep your password
+    secret. You are responsible for activity in your account. Tell us at{' '}
+    <a href={mail}>{COMPANY.email}</a> if you think someone else is using it.
+  </p>
+
+  <h2>4. Subscription, free trial and cancellation</h2>
+  <p>
+    Paid plans are subscriptions that renew automatically at the end of each billing period (month or
+    year) until you cancel them.
+  </p>
+  <p>
+    <strong>Free trial:</strong> the first subscription to Pro starts with a free trial of 7 days. If you do
+    not cancel before the trial ends, the subscription starts and the first payment is charged. Each person
+    can use the free trial once.
+  </p>
+  <p>
+    <strong>Where you pay:</strong> in the web app, payments are processed by Stripe. In the apps, you pay
+    through the App Store or Google Play; for these purchases, the terms of Apple or Google also apply, and
+    refunds are handled by them.
+  </p>
+  <p>
+    <strong>Cancelling:</strong> you can cancel at any time, effective at the end of the current billing
+    period.
+  </p>
+  <ul>
+    <li>Paid on the web: in the web app under Settings, “Manage subscription”.</li>
+    <li>Paid in the App Store or Google Play: in the subscription settings of your Apple or Google account.</li>
+  </ul>
+  <p>
+    Payments already made are not refunded, unless the law or the rules of the App Store or Google Play
+    provide otherwise. Deleting the app does not cancel a subscription.
+  </p>
+  <p>
+    <strong>Changing plans:</strong> you can switch between Pro and Unlimited and between monthly and yearly
+    billing. The price is adjusted according to the rules of the payment provider.
+  </p>
+  <p>
+    <strong>Price changes:</strong> we may change prices for future billing periods. We will inform you in
+    advance. If you do not agree, you can cancel before the new price applies.
+  </p>
+
+  <h2>5. Fair use</h2>
+  <p>
+    “Unlimited” AI actions are meant for normal personal and professional use. To protect the service from
+    abuse, for example automated mass requests, we may temporarily limit AI actions in an account that
+    uses far more than usual. We will tell you if this happens.
+  </p>
+
+  <h2>6. When a subscription ends</h2>
+  <p>
+    If your subscription ends, your data stays in your account and remains readable. To edit it, sync new
+    changes or use AI features again, you need to subscribe again. You can delete your account at any time
+    (section 9).
+  </p>
+
+  <h2>7. Your content</h2>
+  <p>
+    The content you enter belongs to you. We use it only to provide the service to you, as described in the{' '}
+    <a href="/privacy">privacy policy</a>.
+  </p>
+  <p>
+    Diktafon stores information about other people. You are responsible for what you record and for
+    complying with the law that applies to you, in particular data protection law. Do not use the service
+    to store unlawful content, to harass or monitor people, or to send unsolicited messages.
+  </p>
+  <p>
+    Do not misuse the service: do not attempt to access other accounts, overload or attack our systems, or
+    use the service in an automated way except as intended.
+  </p>
+
+  <h2>8. AI results</h2>
+  <p>
+    AI features create suggestions from your recordings, images and texts. They can contain errors, such
+    as misspelled names or wrong dates. Check the results before saving them. We are not responsible for
+    decisions you make based on AI results.
+  </p>
+
+  <h2>9. Ending the contract</h2>
+  <p>
+    You can stop using the service and delete your account at any time in the app or in the web app (see{' '}
+    <a href="/delete-account">Delete your account</a>). We may suspend or close an account that seriously
+    breaches these terms, after a warning where reasonable. If we discontinue the service, we will inform
+    you at least 60 days in advance, give you an opportunity to export your data, and refund prepaid fees
+    for the time after the end of the service.
+  </p>
+
+  <h2>10. Availability</h2>
+  <p>
+    We aim to keep the service available at all times, but cannot guarantee uninterrupted operation.
+    Maintenance, updates and faults at our providers can cause interruptions. Data stored only on your
+    phone is your responsibility; back it up or use a paid plan with sync.
+  </p>
+
+  <h2>11. Liability</h2>
+  <p>
+    We are liable for damage caused intentionally or through gross negligence. Liability for slight
+    negligence and for indirect or consequential damage, such as lost profit or lost data, is excluded, as
+    far as the law allows. Liability for personal injury and mandatory statutory liability remain
+    unaffected.
+  </p>
+
+  <h2>12. Changes to these terms</h2>
+  <p>
+    We may change these terms for good reason, for example new features or changes in the law. We will
+    inform you of changes at least 30 days before they take effect, in the app or by email. If you do not
+    agree, you can cancel your subscription before the changes take effect. If you continue to use the
+    service, the new terms apply.
+  </p>
+
+  <h2>13. Applicable law and jurisdiction</h2>
+  <p>
+    These terms are governed by Swiss law, excluding the UN Convention on Contracts for the International
+    Sale of Goods. The place of jurisdiction is Burgdorf, Switzerland. If you are a consumer, you may also
+    rely on the mandatory consumer protection rules and courts of your country of residence.
+  </p>
+
+  <h2>14. Contact</h2>
+  <p>
+    Questions about these terms: <a href={mail}>{COMPANY.email}</a>
+  </p>
+</TextLayout>

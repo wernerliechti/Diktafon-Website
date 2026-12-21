@@ -1,0 +1,362 @@
+---
+// Figma: "Hero" (Desktop 17:638, Mobile 40:3228).
+// The device mockups sit on a "stage" measured in Figma pixels (--u). The
+// stage scales with the viewport: 1440 design px wide from lg, 390 below.
+import { Picture } from 'astro:assets';
+import StoreBadges from '../StoreBadges.astro';
+import CheckItem from '../CheckItem.astro';
+import Chip from '../Chip.astro';
+import rings from '../../assets/decor/closeness-rings.svg?url';
+import arrowRight from '../../assets/icons/arrow-right.svg?url';
+import webScreen from '../../assets/screens/web-contacts-sophie.png';
+import phoneScreen from '../../assets/screens/phone-contact-sophie.png';
+import { ANCHORS } from '../../config';
+---
+
+<section class="relative overflow-hidden bg-cream">
+  <div class="wrap relative z-10 flex flex-col items-center gap-[18px] pt-6 text-center lg:gap-[26px] lg:pt-[72px]">
+    <p
+      class="flex items-center gap-2 rounded-full bg-inverse py-[7px] pr-3 pl-2.5 text-eyebrow-m text-primary uppercase lg:gap-2.5 lg:py-[9px] lg:pr-4 lg:pl-3 lg:text-eyebrow"
+    >
+      <span class="size-2 rounded-full bg-brand-red lg:size-2.5" aria-hidden="true"></span>
+      <span>On your phone and <span class="hidden lg:inline">on </span>your desktop</span>
+    </p>
+
+    <h1 class="flex flex-col items-center gap-1.5 font-display text-display-m text-primary lg:gap-2 lg:text-display">
+      <span class="whitespace-nowrap">Never forget</span>
+      <span
+        class="rounded-[14px] bg-brand-red px-4 pt-px pb-2 whitespace-nowrap text-inverse lg:rounded-[22px] lg:px-[26px] lg:pt-0.5 lg:pb-3"
+        >a name again.</span
+      >
+    </h1>
+
+    <p class="max-w-[780px] text-body-m text-secondary lg:text-body-l">
+      Capture people on your phone in seconds. Organize your whole network on your desktop.{' '}
+      <span class="hidden lg:inline">Diktafon remembers names, stories and who belongs together.</span>
+    </p>
+
+    <StoreBadges />
+
+    <a
+      href={`#${ANCHORS.desktop}`}
+      class="flex items-center gap-1.5 text-button text-primary transition-colors hover:text-brand-red lg:gap-2"
+    >
+      See the web dashboard
+      <img src={arrowRight} alt="" width="18" height="18" class="size-4 lg:size-[18px]" />
+    </a>
+
+    <ul class="flex flex-col items-center gap-2 whitespace-nowrap lg:flex-row lg:gap-7">
+      <CheckItem>Free forever on your phone</CheckItem>
+      <CheckItem>No account, no ads</CheckItem>
+      <CheckItem>Android, iPhone &amp; web</CheckItem>
+    </ul>
+  </div>
+
+  <div class="stage-wrap">
+    <div class="stage">
+      <img src={rings} alt="" width="1440" height="1300" class="rings-desktop" />
+      <span class="orbit orbit-1" aria-hidden="true"></span>
+      <span class="orbit orbit-2" aria-hidden="true"></span>
+      <span class="orbit orbit-3" aria-hidden="true"></span>
+
+      <div class="browser">
+        <div class="browser-bar" aria-hidden="true">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+          <span class="browser-url">app.diktafon.ch/contacts/sophie-lang</span>
+        </div>
+        <Picture
+          src={webScreen}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[400, 660, 800, 1060, 1600, 2120]}
+          sizes="(min-width: 1440px) 1060px, (min-width: 1024px) 74vw, (min-width: 480px) 406px, 85vw"
+          alt="Diktafon web dashboard with the contact list and Sophie Lang's profile: birthday, meeting notes, circle and contact details."
+          loading="eager"
+          fetchpriority="high"
+          class="browser-screen"
+        />
+      </div>
+
+      <div class="phone">
+        <div class="phone-screen">
+          <Picture
+            src={phoneScreen}
+            formats={['avif']}
+            fallbackFormat="webp"
+            widths={[240, 360, 480, 686, 767]}
+            sizes="(min-width: 1440px) 343px, (min-width: 1024px) 24vw, (min-width: 480px) 236px, 49vw"
+            alt="Diktafon app on a phone showing Sophie Lang: photo, job, relationship, birthday and meeting notes."
+            loading="eager"
+          />
+        </div>
+        <span class="phone-button phone-button-1" aria-hidden="true"></span>
+        <span class="phone-button phone-button-2" aria-hidden="true"></span>
+      </div>
+
+      <Chip icon="event" class="chip-event">Met at Zurich Design Week</Chip>
+      <Chip icon="cake" class="chip-cake">Birthday in 12 days</Chip>
+      <Chip icon="clock" class="chip-clock">Last met 3 weeks ago</Chip>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---------- Stage: phones and tablets (Figma frame "Devices", 390 × 500) ---------- */
+  .stage-wrap {
+    container-type: inline-size;
+    margin-top: 28px;
+  }
+  .stage {
+    --u: calc(min(100cqw, 480px) / 390);
+    --chip-px: calc(0.7 * var(--u));
+    position: relative;
+    width: calc(390 * var(--u));
+    height: calc(500 * var(--u));
+    margin-inline: auto;
+  }
+
+  .rings-desktop {
+    display: none;
+  }
+  .orbit {
+    position: absolute;
+    border: 1.5px solid rgb(217 58 31 / 0.12);
+    border-radius: 999px;
+  }
+  .orbit-1 {
+    left: calc(80 * var(--u));
+    top: calc(180 * var(--u));
+    width: calc(300 * var(--u));
+    height: calc(300 * var(--u));
+  }
+  .orbit-2 {
+    left: calc(10 * var(--u));
+    top: calc(110 * var(--u));
+    width: calc(440 * var(--u));
+    height: calc(440 * var(--u));
+  }
+  .orbit-3 {
+    left: calc(-60 * var(--u));
+    top: calc(40 * var(--u));
+    width: calc(580 * var(--u));
+    height: calc(580 * var(--u));
+  }
+
+  /* Browser window (Figma "Window / Web / Contacts · Sophie Lang") */
+  .browser {
+    position: absolute;
+    left: calc(48 * var(--u));
+    top: calc(24 * var(--u));
+    width: calc(330 * var(--u));
+    overflow: hidden;
+    border-radius: calc(8 * var(--u));
+    background: #1c1c1c;
+    box-shadow:
+      0 0 0 1px #404040,
+      0 calc(14 * var(--u)) calc(34 * var(--u)) #1a0a0559;
+  }
+  .browser-bar {
+    position: relative;
+    height: calc(24 * var(--u));
+    background: #262626;
+  }
+  .dot {
+    position: absolute;
+    top: calc(8.5 * var(--u));
+    width: calc(7 * var(--u));
+    height: calc(7 * var(--u));
+    border-radius: 999px;
+  }
+  .dot-red {
+    left: calc(10 * var(--u));
+    background: #ff5e57;
+  }
+  .dot-yellow {
+    left: calc(21 * var(--u));
+    background: #ffbd2e;
+  }
+  .dot-green {
+    left: calc(32 * var(--u));
+    background: #29c740;
+  }
+  .browser-url {
+    position: absolute;
+    left: 50%;
+    top: calc(4.5 * var(--u));
+    translate: -50% 0;
+    width: calc(148.5 * var(--u));
+    height: calc(15 * var(--u));
+    border-radius: calc(8 * var(--u));
+    background: #383838;
+    color: #bfbfbf;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: calc(8 * var(--u));
+    line-height: calc(15 * var(--u));
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .browser :global(.browser-screen) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Phone (Figma "Phone / Contact Detail") */
+  .phone {
+    position: absolute;
+    left: calc(16 * var(--u));
+    top: calc(80 * var(--u));
+    width: calc(202.16 * var(--u));
+    height: calc(440.04 * var(--u));
+    border: calc(0.95 * var(--u)) solid #3b3b3b;
+    border-radius: calc(25.46 * var(--u));
+    background: #0a0a0a;
+    box-shadow: 0 calc(9.5 * var(--u)) calc(11.4 * var(--u)) #1a0a0559;
+  }
+  /* Offsets are measured from the inside of the phone's border. */
+  .phone-screen {
+    position: absolute;
+    left: calc(4.37 * var(--u));
+    top: calc(5.89 * var(--u));
+    width: calc(191.52 * var(--u));
+    height: calc(426.36 * var(--u));
+    overflow: hidden;
+    border-radius: calc(20.14 * var(--u));
+    background: #111;
+  }
+  .phone-screen :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .phone-button {
+    display: none;
+  }
+
+  /* Chips: two on phones */
+  .stage :global(.chip-event) {
+    left: calc(150 * var(--u));
+    top: calc(262 * var(--u));
+  }
+  .stage :global(.chip-cake) {
+    left: calc(170 * var(--u));
+    top: calc(330 * var(--u));
+  }
+  .stage :global(.chip-clock) {
+    display: none;
+  }
+
+  /* ---------- Stage from lg (Figma "Home · Desktop 1440", from y = 604) ---------- */
+  @media (width >= 64rem) {
+    .stage-wrap {
+      margin-top: 0;
+    }
+    .stage {
+      --u: calc(min(100cqw, 1440px) / 1440);
+      --chip-px: var(--u);
+      width: calc(1440 * var(--u));
+      height: calc(696 * var(--u));
+      margin-top: calc(-6 * var(--u));
+    }
+
+    .orbit {
+      display: none;
+    }
+    .rings-desktop {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: calc(-604 * var(--u));
+      width: calc(1440 * var(--u));
+      height: calc(1300 * var(--u));
+      max-width: none;
+      pointer-events: none;
+    }
+
+    .browser {
+      left: calc(250 * var(--u));
+      top: calc(70 * var(--u));
+      width: calc(1060 * var(--u));
+      border-radius: calc(16 * var(--u));
+      box-shadow:
+        0 0 0 1px #404040,
+        0 calc(40 * var(--u)) calc(100 * var(--u)) #1a0a0559;
+    }
+    .browser-bar {
+      height: calc(46 * var(--u));
+    }
+    .dot {
+      top: calc(17 * var(--u));
+      width: calc(11 * var(--u));
+      height: calc(11 * var(--u));
+    }
+    .dot-red {
+      left: calc(15 * var(--u));
+    }
+    .dot-yellow {
+      left: calc(33 * var(--u));
+    }
+    .dot-green {
+      left: calc(51 * var(--u));
+    }
+    .browser-url {
+      top: calc(10.5 * var(--u));
+      width: calc(340 * var(--u));
+      height: calc(24 * var(--u));
+      border-radius: calc(12 * var(--u));
+      font-size: calc(12 * var(--u));
+      line-height: calc(24 * var(--u));
+    }
+
+    .phone {
+      left: calc(96 * var(--u));
+      top: 0;
+      width: calc(361.76 * var(--u));
+      height: calc(787.44 * var(--u));
+      border-width: calc(1.7 * var(--u));
+      border-radius: calc(45.56 * var(--u));
+      box-shadow: 0 calc(17 * var(--u)) calc(20.4 * var(--u)) #1a0a0559;
+    }
+    .phone-screen {
+      left: calc(7.82 * var(--u));
+      top: calc(10.54 * var(--u));
+      width: calc(342.72 * var(--u));
+      height: calc(762.96 * var(--u));
+      border-radius: calc(36.04 * var(--u));
+    }
+    .phone-button {
+      display: block;
+      position: absolute;
+      left: calc(359.38 * var(--u));
+      width: calc(3.4 * var(--u));
+      border-radius: calc(1.36 * var(--u));
+      background: #292929;
+    }
+    .phone-button-1 {
+      top: calc(188.7 * var(--u));
+      height: calc(51 * var(--u));
+    }
+    .phone-button-2 {
+      top: calc(256.7 * var(--u));
+      height: calc(85 * var(--u));
+    }
+
+    .stage :global(.chip-event) {
+      left: calc(300 * var(--u));
+      top: calc(110 * var(--u));
+    }
+    .stage :global(.chip-cake) {
+      left: calc(40 * var(--u));
+      top: calc(400 * var(--u));
+    }
+    .stage :global(.chip-clock) {
+      display: flex;
+      left: calc(1110 * var(--u));
+      top: calc(220 * var(--u));
+    }
+  }
+</style>

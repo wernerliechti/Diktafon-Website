@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="640" viewBox="0 0 1440 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Closeness rings" clip-path="url(#clip0_0_112)">
+<circle id="Ring 1" cx="720" cy="320" r="219" stroke-width="2" stroke="white" stroke-opacity="0.16"/>
+<circle id="Ring 2" cx="720" cy="320" r="339" stroke-width="2" stroke="white" stroke-opacity="0.16"/>
+<circle id="Ring 3" cx="720" cy="320" r="459" stroke-width="2" stroke="white" stroke-opacity="0.16"/>
+<circle id="Ring 4" cx="720" cy="320" r="579" stroke-width="2" stroke="white" stroke-opacity="0.16"/>
+<circle id="Ring 5" cx="720" cy="320" r="699" stroke-width="2" stroke="white" stroke-opacity="0.16"/>
+</g>
+<defs>
+<clipPath id="clip0_0_112">
+<rect width="1440" height="640" fill="white"/>
+</clipPath>
+</defs>
+</svg>

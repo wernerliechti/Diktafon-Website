@@ -1,0 +1,62 @@
+---
+// Linked from the Google Play data safety form: how to delete a Diktafon
+// account and its data without reinstalling the app.
+import TextLayout from '../layouts/TextLayout.astro';
+import { APP_URL, COMPANY } from '../config';
+
+const mail = `mailto:${COMPANY.email}?subject=${encodeURIComponent('Delete my Diktafon account')}`;
+---
+
+<TextLayout
+  title="Delete your Diktafon account"
+  description="How to delete your Diktafon account and all data stored in the cloud, in the app or in the web app."
+  heading="Delete your account"
+>
+  <p>
+    This page explains how to delete your account for Diktafon, the app by {COMPANY.name}, and what
+    happens to your data.
+  </p>
+
+  <h2>In the web app</h2>
+  <ol>
+    <li>Sign in at <a href={`${APP_URL}/settings`}>app.diktafon.ch/settings</a>.</li>
+    <li>Choose “Delete account” and confirm.</li>
+  </ol>
+
+  <h2>In the app on your phone</h2>
+  <ol>
+    <li>Open Diktafon and go to Settings.</li>
+    <li>Choose “Delete account” and confirm.</li>
+  </ol>
+
+  <h2>What is deleted</h2>
+  <p>
+    Your account and everything stored in the cloud are deleted permanently and immediately: contacts,
+    notes, tags, relationships, photos, voice memos and settings. This cannot be undone.
+  </p>
+  <p>
+    We keep only what the law requires us to keep, such as invoices for paid subscriptions (in Switzerland
+    generally for 10 years).
+  </p>
+
+  <h2>Subscriptions</h2>
+  <ul>
+    <li>A subscription paid in the web app is cancelled automatically when you delete your account.</li>
+    <li>
+      A subscription bought through the App Store or Google Play is not cancelled automatically. Cancel it
+      in the subscription settings of your Apple or Google account.
+    </li>
+  </ul>
+
+  <h2>Without an account</h2>
+  <p>
+    If you use Diktafon without an account (Free), all your data is stored only on your phone and we have
+    none of it. Deleting the app deletes the data.
+  </p>
+
+  <h2>No access to your account?</h2>
+  <p>
+    If you can no longer sign in, write to <a href={mail}>{COMPANY.email}</a> from the email address of
+    your account. We will delete the account and confirm by email, usually within a few days.
+  </p>
+</TextLayout>

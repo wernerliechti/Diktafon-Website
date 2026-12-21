@@ -1,0 +1,54 @@
+---
+// Figma: "Problem" (Desktop 18:795, Mobile 40:3647). White band after the hero:
+// three everyday moments, then a closing statement. Phones hide the icon tiles.
+import SectionHeader from '../SectionHeader.astro';
+import eventIcon from '../../assets/icons/event-red.svg?url';
+import peopleIcon from '../../assets/icons/people-red.svg?url';
+import cakeIcon from '../../assets/icons/cake-red.svg?url';
+
+const moments = [
+  {
+    icon: eventIcon,
+    title: 'At the conference',
+    text: 'You swapped stories over coffee. A week later her company is fuzzy and her name is gone.',
+  },
+  {
+    icon: peopleIcon,
+    title: 'At the club evening',
+    text: "He remembers your kids' names. You smile and hope nobody asks you to introduce him.",
+  },
+  {
+    icon: cakeIcon,
+    title: 'On their birthday',
+    text: 'You meant to call. Then you saw the party photos on Monday.',
+  },
+];
+---
+
+<section id="problem" class="bg-white">
+  <div class="wrap flex flex-col items-center gap-8 py-16 lg:gap-16 lg:py-32">
+    <SectionHeader eyebrow="The problem">
+      You remember the face.{' '}<br class="max-lg:hidden" />The name is gone.
+    </SectionHeader>
+
+    <ul class="grid w-full gap-3.5 lg:grid-cols-3 lg:gap-6">
+      {
+        moments.map(({ icon, title, text }) => (
+          <li class="flex flex-col gap-2 rounded-[22px] bg-cream p-[22px] lg:gap-4 lg:rounded-[32px] lg:px-9 lg:pt-9 lg:pb-10">
+            <span class="hidden size-14 items-center justify-center rounded-2xl bg-white lg:flex">
+              <img src={icon} alt="" width="28" height="28" class="size-7" />
+            </span>
+            <h3 class="font-display text-h4 text-primary">{title}</h3>
+            <p class="text-body-s text-secondary lg:text-body-m">{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="max-w-[1000px] text-center font-display text-h3-m text-primary lg:text-h3">
+      Your phone stores numbers.{' '}<br class="max-lg:hidden" /><span class="text-brand-red"
+        >Diktafon remembers people.</span
+      >
+    </p>
+  </div>
+</section>

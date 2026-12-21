@@ -1,0 +1,27 @@
+---
+// Figma: "Logo / Mark · Dark" (header) and "Logo / Mark · Light" (footer), with the wordmark.
+import markDark from '../assets/brand/logo-mark-dark.svg?url';
+import markLight from '../assets/brand/logo-mark-light.svg?url';
+
+interface Props {
+  variant?: 'dark' | 'light';
+  class?: string;
+}
+const { variant = 'dark', class: className } = Astro.props;
+---
+
+<span class:list={['inline-flex items-center gap-2 lg:gap-3', className]}>
+  <img
+    src={variant === 'dark' ? markDark : markLight}
+    alt=""
+    width="28"
+    height="46"
+    class="h-9 w-[21.6px] lg:h-[46px] lg:w-[27.6px]"
+  />
+  <span
+    class:list={[
+      'font-display text-[22px] font-extrabold leading-none tracking-[-0.02em] lg:text-[28px]',
+      variant === 'dark' ? 'text-primary' : 'text-inverse',
+    ]}>Diktafon</span
+  >
+</span>

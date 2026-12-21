@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Problem from '../components/sections/Problem.astro';
+import Platform from '../components/sections/Platform.astro';
+import HowItWorks from '../components/sections/HowItWorks.astro';
+import Features from '../components/sections/Features.astro';
+import WebApp from '../components/sections/WebApp.astro';
+import WhoItsFor from '../components/sections/WhoItsFor.astro';
+import MoreFeatures from '../components/sections/MoreFeatures.astro';
+import Import from '../components/sections/Import.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import Faq from '../components/sections/Faq.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import StructuredData from '../components/StructuredData.astro';
+import { faq } from '../data/faq';
+---
+
+<BaseLayout
+  title="Diktafon: personal CRM to remember people | iPhone, Android & Web"
+  description="Remember names, conversations and birthdays. Free contact app for iPhone and Android; Pro adds AI voice capture, sync and a web dashboard."
+>
+  <StructuredData slot="head" faq={faq} />
+  <Hero />
+  <Problem />
+  <Platform />
+  <HowItWorks />
+  <Features />
+  <WebApp />
+  <WhoItsFor />
+  <MoreFeatures />
+  <Import />
+  <Pricing />
+  <Faq />
+  <FinalCta />
+</BaseLayout>

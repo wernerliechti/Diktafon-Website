@@ -1,0 +1,53 @@
+---
+// One row of the Features section (Figma "Feature / ..."): a visual and the
+// copy (eyebrow, H3, text, check list). Phones: visual on top, copy below.
+// From lg: side by side, the visual on the left or right.
+// The visual is one picture exported from Figma (card, rings, phone, chip);
+// its corners are rounded in proportion so they match the export at any size.
+import type { ImageMetadata } from 'astro';
+import ArtImage from '../ArtImage.astro';
+import CheckItem from '../CheckItem.astro';
+
+interface Props {
+  eyebrow: string;
+  /** The two heading lines from Figma (same breaks on phone and desktop). */
+  title: [string, string];
+  checks: string[];
+  /** Visual, Figma "Visual" frame: desktop 620 × 620 (2x), phone 350 × 340 (3x). */
+  desktop: ImageMetadata;
+  mobile: ImageMetadata;
+  alt: string;
+  /** Side of the visual from lg. */
+  visual: 'left' | 'right';
+}
+
+const { eyebrow, title, checks, desktop, mobile, alt, visual } = Astro.props;
+---
+
+<div
+  class:list={[
+    'mx-auto flex w-full max-w-[560px] flex-col gap-8 lg:max-w-none lg:items-center lg:justify-between lg:gap-[clamp(40px,5.56vw,80px)]',
+    visual === 'left' ? 'lg:flex-row' : 'lg:flex-row-reverse',
+  ]}
+>
+  <div class="lg:min-w-0 lg:flex-[0_1_620px]">
+    <ArtImage
+      desktop={desktop}
+      mobile={mobile}
+      alt={alt}
+      desktopWidth={620}
+      mobileWidth={350}
+      mobileMaxWidth={560}
+      class="aspect-[350/340] [border-radius:8%/8.235%] lg:aspect-square lg:[border-radius:6.452%]"
+    />
+  </div>
+
+  <div class="flex flex-col items-start gap-3.5 lg:min-w-[470px] lg:flex-[0_1_500px] lg:gap-5">
+    <p class="text-eyebrow-m text-brand-red uppercase lg:text-eyebrow">{eyebrow}</p>
+    <h3 class="font-display text-h3-m text-primary lg:text-h3">{title[0]}<br />{title[1]}</h3>
+    <p class="text-body-m text-secondary lg:text-body-l"><slot /></p>
+    <ul class="flex flex-col gap-2.5 max-lg:[&>li]:text-[15px] max-lg:[&>li>img]:mt-0 lg:gap-3">
+      {checks.map((check) => <CheckItem>{check}</CheckItem>)}
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,122 @@
+---
+// Figma: "Header" (Desktop 17:611, Mobile 40:3219) and "Mobile menu (open)" (44:5846).
+// The menu is an HTML popover: the hamburger opens it even without JavaScript.
+// The script adds closing via the back button and scrolling after a menu link.
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import StoreBadges from './StoreBadges.astro';
+import menuIcon from '../assets/icons/menu.svg?url';
+import closeIcon from '../assets/icons/close.svg?url';
+import { APP_URL, ANCHORS, NAV } from '../config';
+---
+
+<header class="sticky top-0 z-50 bg-cream">
+  <div
+    class="mx-auto flex max-w-[1440px] items-center justify-between py-3 pr-3 pl-5 md:pr-8 md:pl-10 lg:px-10 lg:py-[22px] xl:px-[120px]"
+  >
+    <a href="/" data-home-link aria-label="Diktafon home">
+      <Logo />
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-9 text-nav">
+        {
+          NAV.map((item) => (
+            <li>
+              <a
+                href={`/#${item.anchor}`}
+                data-nav-link
+                class="transition-colors hover:text-brand-red aria-[current=true]:text-brand-red"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-3 lg:flex">
+      <Button href={APP_URL} variant="outline" external>Log in</Button>
+      <Button href={`#${ANCHORS.getStarted}`} data-get-started>Get started free</Button>
+    </div>
+
+    <button
+      type="button"
+      popovertarget="mobile-menu"
+      popovertargetaction="show"
+      aria-label="Open menu"
+      class="flex size-11 items-center justify-center rounded-full lg:hidden"
+    >
+      <img src={menuIcon} alt="" width="26" height="26" class="size-[26px]" />
+    </button>
+  </div>
+</header>
+
+<div id="mobile-menu" popover aria-label="Menu" class="mobile-menu">
+  <div class="flex min-h-full flex-col gap-7 pb-8">
+    <div class="flex items-center justify-between py-3 pr-3 pl-5 md:pr-8 md:pl-10">
+      <a href="/" data-home-link aria-label="Diktafon home">
+        <Logo />
+      </a>
+      <button
+        type="button"
+        popovertarget="mobile-menu"
+        popovertargetaction="hide"
+        aria-label="Close menu"
+        class="flex size-11 items-center justify-center"
+      >
+        <img src={closeIcon} alt="" width="26" height="26" class="size-[26px]" />
+      </button>
+    </div>
+
+    <nav aria-label="Main" class="px-5 pt-2 md:px-10">
+      <ul class="flex flex-col gap-1.5">
+        {
+          NAV.map((item) => (
+            <li>
+              <a
+                href={`/#${item.anchor}`}
+                data-menu-link
+                class="block border-b border-border py-3 font-display text-[28px] font-bold text-primary"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="mt-auto flex flex-col items-center gap-3 px-5 md:px-10">
+      <Button href={`#${ANCHORS.getStarted}`} data-get-started data-menu-link class="w-full">
+        Get started free
+      </Button>
+      <Button href={APP_URL} variant="outline" external class="w-full">Log in</Button>
+      <StoreBadges size="small" />
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Full-screen overlay instead of the browser's default popover box. */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+    background: var(--color-cream);
+    color: var(--color-primary);
+  }
+  @media (width >= 64rem) {
+    .mobile-menu {
+      display: none;
+    }
+  }
+</style>

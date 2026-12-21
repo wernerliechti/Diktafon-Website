@@ -1,0 +1,90 @@
+---
+// A picture with a different image for phones and for desktop (from lg),
+// as when Figma's mobile frame crops a visual differently.
+// Images should be exported at 2x. Output: AVIF with WebP fallback, in
+// several widths, so each device loads only what it needs.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  /** Desktop image (used from 1024px). */
+  desktop: ImageMetadata;
+  /** Phone image. Leave out to use the desktop image everywhere. */
+  mobile?: ImageMetadata;
+  alt: string;
+  /** Displayed width on desktop at 1440px, in CSS px (Figma width). */
+  desktopWidth: number;
+  /** Displayed width on a 390px phone, in CSS px (Figma width). */
+  mobileWidth: number;
+  /** Largest width the phone layout ever shows, in CSS px (tablets). */
+  mobileMaxWidth?: number;
+  loading?: 'lazy' | 'eager';
+  class?: string;
+}
+
+const {
+  desktop,
+  mobile = desktop,
+  alt,
+  desktopWidth,
+  mobileWidth,
+  mobileMaxWidth = 600,
+  loading = 'lazy',
+  class: className,
+} = Astro.props;
+
+const unique = (list: number[], max: number) =>
+  [...new Set(list.map((w) => Math.min(Math.round(w), max)))].sort((a, b) => a - b);
+
+const desktopWidths = unique([desktopWidth * 0.75, desktopWidth, desktopWidth * 1.5, desktopWidth * 2], desktop.width);
+const mobileWidths = unique([mobileWidth, mobileWidth * 1.5, mobileWidth * 2, mobileMaxWidth * 2], mobile.width);
+
+async function srcset(src: ImageMetadata, widths: number[], format: 'avif' | 'webp') {
+  const images = await Promise.all(widths.map((width) => getImage({ src, width, format })));
+  return images.map((image, i) => `${image.src} ${widths[i]}w`).join(', ');
+}
+
+const desktopSizes = `(min-width: 1440px) ${desktopWidth}px, ${((desktopWidth / 1440) * 100).toFixed(1)}vw`;
+const mobileSizes = `min(${((mobileWidth / 390) * 100).toFixed(1)}vw, ${mobileMaxWidth}px)`;
+
+const [dAvif, dWebp, mAvif, mWebp] = await Promise.all([
+  srcset(desktop, desktopWidths, 'avif'),
+  srcset(desktop, desktopWidths, 'webp'),
+  srcset(mobile, mobileWidths, 'avif'),
+  srcset(mobile, mobileWidths, 'webp'),
+]);
+const fallback = await getImage({ src: mobile, width: mobileWidths.at(-1), format: 'webp' });
+---
+
+<picture>
+  {/* width/height on each source: the browser reserves the right space for
+       the image it picks, so nothing jumps when it loads. */}
+  <source
+    media="(min-width: 64rem)"
+    type="image/avif"
+    srcset={dAvif}
+    sizes={desktopSizes}
+    width={desktop.width}
+    height={desktop.height}
+  />
+  <source
+    media="(min-width: 64rem)"
+    type="image/webp"
+    srcset={dWebp}
+    sizes={desktopSizes}
+    width={desktop.width}
+    height={desktop.height}
+  />
+  <source type="image/avif" srcset={mAvif} sizes={mobileSizes} />
+  <img
+    src={fallback.src}
+    srcset={mWebp}
+    sizes={mobileSizes}
+    alt={alt}
+    width={mobile.width}
+    height={mobile.height}
+    loading={loading}
+    decoding="async"
+    class:list={['block h-auto w-full', className]}
+  />
+</picture>

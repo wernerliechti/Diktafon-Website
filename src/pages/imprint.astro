@@ -1,0 +1,49 @@
+---
+import TextLayout from '../layouts/TextLayout.astro';
+import { COMPANY } from '../config';
+---
+
+<TextLayout
+  title="Imprint | Diktafon"
+  description="Legal notice for diktafon.ch and the Diktafon apps: Wirre Teilchen GmbH, Burgdorf, Switzerland."
+  heading="Imprint"
+>
+  <p>Diktafon, the website diktafon.ch, the Diktafon apps for iPhone and Android and the web app at app.diktafon.ch are provided by:</p>
+
+  <address>
+    <strong>{COMPANY.name}</strong><br />
+    {COMPANY.street}<br />
+    {COMPANY.postalCode} {COMPANY.city}<br />
+    {COMPANY.country}
+  </address>
+
+  <p>
+    Email: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+  </p>
+
+  <h2>Company register</h2>
+  <p>
+    Registered in the commercial register of the Canton of Bern, Switzerland.<br />
+    Company number (UID): {COMPANY.uid}
+  </p>
+
+  <h2>Liability for content</h2>
+  <p>
+    We take great care with the content of this website. We cannot, however, guarantee that it is correct,
+    complete or up to date. Liability claims for damage caused by using or not using the information
+    provided are excluded, as far as the law allows.
+  </p>
+
+  <h2>Links to other websites</h2>
+  <p>
+    This website links to websites of third parties, for example the App Store and Google Play. Their
+    operators are responsible for their content. We are not responsible for it.
+  </p>
+
+  <h2>Copyright</h2>
+  <p>
+    The content, images and design of this website belong to {COMPANY.name} or to the named rights
+    holders. Copying them requires our written permission. App Store is a service mark of Apple Inc.
+    Google Play is a trademark of Google LLC.
+  </p>
+</TextLayout>

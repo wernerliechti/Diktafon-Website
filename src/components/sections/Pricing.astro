@@ -1,0 +1,258 @@
+---
+// Figma: "Pricing" (Desktop 20:1301, Mobile 43:5724).
+// Monthly / Yearly is a pair of radio buttons; the prices follow the checked
+// one in CSS (see <style>). The script points the plan buttons at the right
+// place: the web app sign-up with plan and billing on desktop, the app store
+// on phones. Without JavaScript the page stays on Yearly (Monthly is disabled
+// until the script runs), and the buttons go to the yearly sign-up.
+// Order: Free, Pro, Unlimited; on phones Pro comes first.
+import Button from '../Button.astro';
+import CheckItem from '../CheckItem.astro';
+import SectionHeader from '../SectionHeader.astro';
+import { ANCHORS, PRICES, signupUrl, type Billing, type Plan } from '../../config';
+
+interface Price {
+  /** Shown for this billing period only; leave out to show it always. */
+  billing?: Billing;
+  amount: string;
+  unit: string;
+  note: string;
+}
+
+interface PlanCard {
+  name: string;
+  tag?: string;
+  description: string;
+  /** Dark card (Pro). */
+  dark?: boolean;
+  prices: Price[];
+  cta: { label: string; style: 'outline' | 'primary' | 'dark'; plan?: Plan };
+  features: string[];
+  class?: string;
+}
+
+const chf = (amount: number) => `CHF ${amount}`;
+
+const plans: PlanCard[] = [
+  {
+    name: 'Free',
+    description: 'Everything you need on your phone.',
+    prices: [{ amount: chf(0), unit: 'forever', note: 'No account needed' }],
+    cta: { label: 'Download free', style: 'outline' },
+    features: [
+      'Unlimited contacts on your phone',
+      'Notes, tags, circles and importance',
+      'Cards, family tree and badges',
+      'LinkedIn, CSV and phone import',
+      'Reminders for birthdays and follow-ups',
+      'Private: stays on your device',
+    ],
+  },
+  {
+    name: 'Pro',
+    tag: '7-day free trial',
+    description: 'AI, sync and the web dashboard.',
+    dark: true,
+    prices: [
+      {
+        billing: 'yearly',
+        amount: chf(PRICES.pro.yearly),
+        unit: 'per year',
+        note: `or ${chf(PRICES.pro.monthly)} per month`,
+      },
+      {
+        billing: 'monthly',
+        amount: chf(PRICES.pro.monthly),
+        unit: 'per month',
+        note: `or ${chf(PRICES.pro.yearly)} per year`,
+      },
+    ],
+    cta: { label: 'Start free trial', style: 'primary', plan: 'pro' },
+    features: [
+      'Up to 1,000 contacts',
+      '100 AI actions per month',
+      'Voice to contact and voice notes',
+      'Business card scanning',
+      'Sync and backup across devices',
+      'Web dashboard',
+      'Everything in Free',
+    ],
+    class: 'max-lg:order-first',
+  },
+  {
+    name: 'Unlimited',
+    description: 'For super-connectors.',
+    prices: [
+      {
+        billing: 'yearly',
+        amount: chf(PRICES.unlimited.yearly),
+        unit: 'per year',
+        note: `or ${chf(PRICES.unlimited.monthly)} per month`,
+      },
+      {
+        billing: 'monthly',
+        amount: chf(PRICES.unlimited.monthly),
+        unit: 'per month',
+        note: `or ${chf(PRICES.unlimited.yearly)} per year`,
+      },
+    ],
+    cta: { label: 'Get Unlimited', style: 'dark', plan: 'unlimited' },
+    features: ['Unlimited contacts', 'Unlimited AI actions (fair use)', 'Everything in Pro'],
+  },
+];
+
+const option =
+  'relative flex items-center rounded-full text-button text-secondary transition-colors has-[:enabled]:cursor-pointer has-[:enabled]:hover:text-primary has-[:checked]:bg-white has-[:checked]:text-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-red';
+---
+
+<section id={ANCHORS.pricing} class="pricing bg-white">
+  <div class="wrap flex flex-col items-center gap-8 py-16 lg:gap-16 lg:py-32">
+    <SectionHeader eyebrow="Pricing" introWidth={760}>
+      Free on your phone.<br class="max-lg:hidden" />
+      Pro when you want more.
+      <Fragment slot="intro">Upgrade for AI, sync across devices and the web dashboard. Cancel anytime.</Fragment>
+    </SectionHeader>
+
+    <fieldset class="flex gap-1 rounded-full bg-cream p-[5px] lg:p-1.5">
+      <legend class="sr-only">Billing period</legend>
+      <label class:list={[option, 'px-[18px] lg:px-[22px]']}>
+        <input type="radio" name="billing" value="monthly" id="billing-monthly" class="sr-only" disabled data-needs-js />
+        Monthly
+      </label>
+      <label class:list={[option, 'gap-2 py-[7px] pr-2 pl-[18px] lg:gap-2.5 lg:py-2 lg:pr-2.5 lg:pl-[22px]']}>
+        <input type="radio" name="billing" value="yearly" id="billing-yearly" class="sr-only" checked />
+        Yearly
+        <span class="rounded-full bg-tint px-2 py-[3px] text-body-s font-normal text-brand-red lg:px-2.5 lg:py-1"
+          >2 months free</span
+        >
+      </label>
+    </fieldset>
+
+    <ul class="grid w-full gap-8 max-lg:max-w-[560px] lg:grid-cols-3 lg:gap-6">
+      {
+        plans.map((plan) => (
+          <li
+            class:list={[
+              'flex min-w-0 flex-col gap-[18px] rounded-[26px] px-6 py-7 lg:gap-6 lg:rounded-[32px] lg:px-7 lg:py-10 xl:px-[34px]',
+              plan.dark ? 'bg-primary text-inverse' : 'bg-cream text-primary',
+              plan.class,
+            ]}
+          >
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="font-display text-h4">{plan.name}</h3>
+              {plan.tag && (
+                <p class="rounded-full bg-brand-red px-2.5 py-1 text-body-s whitespace-nowrap text-inverse lg:px-3 lg:py-[5px]">
+                  {plan.tag}
+                </p>
+              )}
+            </div>
+
+            <p class:list={['text-body-s lg:text-body-m', plan.dark ? 'text-inverse/70 lg:text-inverse' : 'text-secondary']}>
+              {plan.description}
+            </p>
+
+            {plan.prices.map((price) => (
+              <div class:list={['flex flex-col gap-1 lg:gap-1.5', price.billing && `price-${price.billing}`]}>
+                <p class="flex flex-wrap items-end gap-x-2 lg:gap-x-2.5">
+                  <span class="font-display text-price whitespace-nowrap max-lg:text-[44px] lg:max-xl:text-[48px]">{price.amount}</span>{' '}
+                  <span
+                    class:list={[
+                      'text-body-s lg:text-body-m',
+                      plan.dark ? 'text-inverse/70 lg:text-inverse' : 'text-secondary',
+                    ]}
+                  >
+                    {price.unit}
+                  </span>
+                </p>
+                <p class:list={['text-body-s', plan.dark ? 'text-inverse/60 lg:text-inverse' : 'text-secondary']}>
+                  {price.note}
+                </p>
+              </div>
+            ))}
+
+            {plan.cta.style === 'outline' && (
+              <Button variant="outline" href={`#${ANCHORS.getStarted}`} data-get-started class="w-full">
+                {plan.cta.label}
+              </Button>
+            )}
+            {plan.cta.style === 'primary' && plan.cta.plan && (
+              <Button href={signupUrl(plan.cta.plan, 'yearly')} data-plan={plan.cta.plan} class="w-full">
+                {plan.cta.label}
+              </Button>
+            )}
+            {plan.cta.style === 'dark' && plan.cta.plan && (
+              <a
+                href={signupUrl(plan.cta.plan, 'yearly')}
+                data-plan={plan.cta.plan}
+                class="inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-3.5 text-button whitespace-nowrap text-inverse transition-colors hover:bg-[#2e2a27]"
+              >
+                {plan.cta.label}
+              </a>
+            )}
+
+            <ul
+              class:list={[
+                'flex flex-col gap-2.5 max-lg:[&>li]:text-[15px] lg:gap-3 lg:border-t lg:pt-6',
+                plan.dark ? 'lg:border-inverse [&>li]:text-inverse' : 'lg:border-border',
+              ]}
+            >
+              {plan.features.map((feature) => (
+                <CheckItem tone={plan.dark ? 'dark' : 'light'}>{feature}</CheckItem>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="max-w-[800px] text-center text-body-s text-secondary">
+      Prices in Swiss francs. If your plan ends, your data stays readable in the cloud<span class="max-lg:hidden"
+        >, and you can edit it again as soon as you resubscribe</span
+      >.
+    </p>
+  </div>
+</section>
+
+<style>
+  /* Show the prices of the checked billing period. Yearly is the default. */
+  .price-monthly {
+    display: none;
+  }
+  .pricing:has(#billing-monthly:checked) .price-monthly {
+    display: flex;
+  }
+  .pricing:has(#billing-monthly:checked) .price-yearly {
+    display: none;
+  }
+</style>
+
+<script>
+  // Plan buttons: the store on phones (purchase in the app), otherwise the
+  // web app sign-up with the plan and the chosen billing period.
+  import { signupUrl, type Billing, type Plan } from '../../config';
+  import { getPlatform, storeUrl } from '../../scripts/platform';
+
+  const section = document.querySelector<HTMLElement>('.pricing');
+  if (section) {
+    const store = storeUrl(getPlatform());
+    const links = section.querySelectorAll<HTMLAnchorElement>('a[data-plan]');
+
+    const update = () => {
+      const checked = section.querySelector<HTMLInputElement>('input[name="billing"]:checked');
+      const billing: Billing = checked?.value === 'monthly' ? 'monthly' : 'yearly';
+      for (const link of links) {
+        link.href = store ?? signupUrl(link.dataset.plan as Plan, billing);
+      }
+    };
+
+    // Monthly is disabled in the HTML, so that without JavaScript the prices
+    // and the yearly sign-up links cannot disagree.
+    for (const input of section.querySelectorAll<HTMLInputElement>('input[data-needs-js]')) {
+      input.disabled = false;
+    }
+    section.addEventListener('change', update);
+    // The browser may restore the radio after "back"; keep the links in step.
+    window.addEventListener('pageshow', update);
+    update();
+  }
+</script>

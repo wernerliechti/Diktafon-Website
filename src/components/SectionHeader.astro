@@ -1,0 +1,37 @@
+---
+// Figma "Section header": red eyebrow, H2, optional intro. Centred.
+// Default slot: the heading. Use <br class="max-lg:hidden" /> for the
+// desktop line breaks from Figma. Named slot "intro": the paragraph below.
+interface Props {
+  eyebrow: string;
+  /** "dark" for sections on the dark background (white heading). */
+  tone?: 'light' | 'dark';
+  /** Max width of the intro on desktop, in px (Figma: 780 or 760). */
+  introWidth?: number;
+  class?: string;
+}
+const { eyebrow, tone = 'light', introWidth = 780, class: className } = Astro.props;
+const hasIntro = Astro.slots.has('intro');
+---
+
+<div class:list={['flex flex-col items-center gap-3 text-center lg:gap-[18px]', className]}>
+  <p class="text-eyebrow-m text-brand-red uppercase lg:text-eyebrow">{eyebrow}</p>
+  <h2
+    class:list={[
+      'max-w-[960px] font-display text-h2-m lg:text-h2',
+      tone === 'dark' ? 'text-inverse' : 'text-primary',
+    ]}
+  >
+    <slot />
+  </h2>
+  {
+    hasIntro && (
+      <p
+        class:list={['text-body-m lg:text-body-l', tone === 'dark' ? 'text-inverse/72' : 'text-secondary']}
+        style={`max-width: ${introWidth}px`}
+      >
+        <slot name="intro" />
+      </p>
+    )
+  }
+</div>

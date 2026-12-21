@@ -1,0 +1,77 @@
+---
+// Figma: "Footer" (Desktop 20:1522, Mobile 44:5814). Same links on both.
+import Logo from './Logo.astro';
+import { ANCHORS, APP_URL, APPSTORE_URL, PLAY_LINK } from '../config';
+
+const columns = [
+  {
+    title: 'Product',
+    links: [
+      { label: 'Features', href: `/#${ANCHORS.features}` },
+      { label: 'How it works', href: `/#${ANCHORS.howItWorks}` },
+      { label: 'Desktop', href: `/#${ANCHORS.desktop}` },
+      { label: 'Pricing', href: `/#${ANCHORS.pricing}` },
+      { label: 'FAQ', href: `/#${ANCHORS.faq}` },
+    ],
+  },
+  {
+    title: 'App',
+    links: [
+      { label: 'Open web app', href: APP_URL },
+      { label: 'Google Play', href: PLAY_LINK, newTab: true },
+      { label: 'App Store', href: APPSTORE_URL, newTab: true },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Imprint', href: '/imprint' },
+      { label: 'Privacy policy', href: '/privacy' },
+      { label: 'Terms', href: '/terms' },
+    ],
+  },
+];
+---
+
+<footer class="bg-dark text-inverse">
+  <div class="wrap flex flex-col gap-8 pt-14 pb-10 lg:gap-12 lg:pt-[88px] lg:pb-12">
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+      <div class="flex flex-col items-start gap-2.5 lg:w-[360px] lg:gap-4">
+        <a href="/" data-home-link aria-label="Diktafon home">
+          <Logo variant="light" />
+        </a>
+        <p class="text-body-s text-inverse/60 lg:text-body-m">Your personal memory for people.</p>
+      </div>
+
+      <div class="flex gap-4 lg:gap-[72px]">
+        {
+          columns.map((column) => (
+            <nav aria-label={column.title} class="flex min-w-0 flex-1 flex-col gap-2.5 lg:flex-none lg:gap-3.5">
+              <p class="text-eyebrow-m whitespace-nowrap text-inverse/50 uppercase lg:text-eyebrow">{column.title}</p>
+              <ul class="flex flex-col gap-2.5 lg:gap-3.5">
+                {column.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      {...(link.newTab ? { target: '_blank', rel: 'noopener' } : {})}
+                      class="text-body-s whitespace-nowrap transition-colors hover:text-inverse/70 lg:text-body-m"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="h-px w-full bg-inverse/12"></div>
+
+    <div class="flex items-start justify-between text-body-s whitespace-nowrap text-inverse/50">
+      <p>© {new Date().getFullYear()} Diktafon</p>
+      <p>Made in Switzerland</p>
+    </div>
+  </div>
+</footer>
