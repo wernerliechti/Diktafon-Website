@@ -3,6 +3,8 @@
 // with its prices and, if given, the FAQ.
 import { APPSTORE_URL, COMPANY, PLAY_URL, PRICES, SITE_URL } from '../config';
 
+const image = new URL('/social-preview.jpg', SITE_URL).href;
+
 interface Props {
   faq?: { question: string; answer: string }[];
 }
@@ -41,12 +43,20 @@ const graph: Record<string, unknown>[] = [
     publisher: { '@id': orgId },
   },
   {
+    '@type': 'WebPage',
+    '@id': `${home}#webpage`,
+    url: home,
+    name: 'Never forget a name again: Diktafon, the personal CRM',
+    isPartOf: { '@id': `${home}#website` },
+    primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
+  },
+  {
     '@type': 'SoftwareApplication',
     name: 'Diktafon',
     description:
-      'Personal CRM to remember people: names, conversations, birthdays and relationships. Free on your phone; Pro adds AI voice capture, sync and a web dashboard.',
+      'Personal CRM that remembers people for you. Talk to your phone for 30 seconds after you meet someone, and Diktafon turns it into a contact with name, job, birthday and what you talked about.',
     url: home,
-    image: new URL('/og.jpg', SITE_URL).href,
+    image,
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'iOS, Android, Web',
     downloadUrl: [APPSTORE_URL, PLAY_URL],

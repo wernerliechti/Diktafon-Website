@@ -23,6 +23,11 @@ export const faq: FaqItem[] = [
     answer: 'Android and iPhone. With Pro or Unlimited you also get the web dashboard for your desktop browser.',
   },
   {
+    question: 'Can Diktafon replace my sales CRM?',
+    answer:
+      'Not if you need deal stages, forecasts or a shared sales pipeline. Diktafon is about the people behind the deals: who they are, what you talked about and when to get in touch. However, it works well next to a sales CRM, for everything the CRM forgets.',
+  },
+  {
     question: 'Is there a free trial?',
     answer: 'Yes. Pro comes with a 7-day free trial.',
   },

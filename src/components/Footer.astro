@@ -1,7 +1,7 @@
 ---
 // Figma: "Footer" (Desktop 20:1522, Mobile 44:5814). Same links on both.
 import Logo from './Logo.astro';
-import { ANCHORS, APP_URL, APPSTORE_URL, PLAY_LINK } from '../config';
+import { ANCHORS, APP_URL, APPSTORE_URL, COMPANY, PLAY_LINK } from '../config';
 
 const columns = [
   {
@@ -28,6 +28,7 @@ const columns = [
       { label: 'Imprint', href: '/imprint' },
       { label: 'Privacy policy', href: '/privacy' },
       { label: 'Terms', href: '/terms' },
+      { label: 'Contact', href: `mailto:${COMPANY.email}` },
     ],
   },
 ];

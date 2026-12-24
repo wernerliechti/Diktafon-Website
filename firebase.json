@@ -18,6 +18,7 @@
           { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
         ]
       }
-    ]
+    ],
+    "rewrites": [{ "source": "/sitemap.xml", "destination": "/sitemap-index.xml" }]
   }
 }
