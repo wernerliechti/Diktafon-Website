@@ -1,111 +1,179 @@
 ---
 // Figma: "Hero" (Desktop 17:638, Mobile 40:3228).
-// The device mockups sit on a "stage" measured in Figma pixels (--u). The
-// stage scales with the viewport: 1440 design px wide from lg, 390 below.
+// Phones: one centred column, the device mockups below it.
+// From lg: two columns. Copy on the left, devices on the right, both laid out
+// in Figma pixels (--u) on a 1440 × 880 frame that scales with the viewport.
+// Small text keeps a minimum size (--t) so it stays readable at 1024px.
 import { Picture } from 'astro:assets';
 import StoreBadges from '../StoreBadges.astro';
-import CheckItem from '../CheckItem.astro';
 import Chip from '../Chip.astro';
-import rings from '../../assets/decor/closeness-rings.svg?url';
+import spark from '../../assets/icons/spark-red.svg?url';
+import mic from '../../assets/icons/mic-red.svg?url';
+import tree from '../../assets/icons/tree.svg?url';
+import web from '../../assets/icons/web-red.svg?url';
+import lock from '../../assets/icons/lock.svg?url';
 import arrowRight from '../../assets/icons/arrow-right.svg?url';
 import webScreen from '../../assets/screens/web-contacts-sophie.png';
 import phoneScreen from '../../assets/screens/phone-contact-sophie.png';
-import { ANCHORS } from '../../config';
+import { ANCHORS, PRICES } from '../../config';
+
+// "swiss" is drawn in CSS (red square with a white cross), as in Figma.
+const tags = [
+  { label: 'AI assisted', icon: spark },
+  { label: 'Voice to contact', icon: mic },
+  { label: 'Family tree', icon: tree },
+  { label: 'Phone & desktop', icon: web },
+  { label: 'Private by default', icon: lock },
+  { label: 'Made in Switzerland', icon: 'swiss' },
+];
 ---
 
-<section class="relative overflow-hidden bg-cream">
-  <div class="wrap relative z-10 flex flex-col items-center gap-[18px] pt-6 text-center lg:gap-[26px] lg:pt-[72px]">
-    <p
-      class="flex items-center gap-2 rounded-full bg-inverse py-[7px] pr-3 pl-2.5 text-eyebrow-m text-primary uppercase lg:gap-2.5 lg:py-[9px] lg:pr-4 lg:pl-3 lg:text-eyebrow"
-    >
-      <span class="size-2 rounded-full bg-brand-red lg:size-2.5" aria-hidden="true"></span>
-      <span>On your phone and <span class="hidden lg:inline">on </span>your desktop</span>
-    </p>
+<section class="hero relative overflow-hidden bg-cream">
+  <div class="hero-inner">
+    <div class="copy relative z-10 flex flex-col items-center gap-[18px] px-5 pt-6 text-center">
+      <p class="eyebrow flex items-center gap-2 rounded-full bg-inverse py-[7px] pr-3 pl-2.5 text-eyebrow-m text-primary uppercase">
+        <span class="eyebrow-dot size-2 shrink-0 rounded-full bg-brand-red" aria-hidden="true"></span>
+        <span>
+          Your second memory for{' '}
+          <span class="hidden lg:inline">the{' '}</span>people<span class="hidden lg:inline">{' '}in your life</span>
+        </span>
+      </p>
 
-    <h1 class="flex flex-col items-center gap-1.5 font-display text-display-m text-primary lg:gap-2 lg:text-display">
-      <span class="whitespace-nowrap">Never forget</span>
-      <span
-        class="rounded-[14px] bg-brand-red px-4 pt-px pb-2 whitespace-nowrap text-inverse lg:rounded-[22px] lg:px-[26px] lg:pt-0.5 lg:pb-3"
-        >a name again.</span
-      >
-    </h1>
+      <h1 class="title flex flex-col items-center gap-1.5 font-display text-display-m text-primary">
+        <span class="whitespace-nowrap">Never forget</span>
+        <span class="highlight rounded-[14px] bg-brand-red px-4 pt-px pb-2 whitespace-nowrap text-inverse"
+          >a name again.</span
+        >
+      </h1>
 
-    <p class="max-w-[780px] text-body-m text-secondary lg:text-body-l">
-      Capture people on your phone in seconds. Organize your whole network on your desktop.{' '}
-      <span class="hidden lg:inline">Diktafon remembers names, stories and who belongs together.</span>
-    </p>
+      <p class="lead text-body-m text-secondary">
+        Talk to your phone for 30 seconds<span class="hidden lg:inline">{' '}after you meet someone.</span><span
+          class="lg:hidden">{' '}and</span
+        >{' '}Diktafon turns it into a contact<span class="hidden lg:inline"
+          >{' '}with name, job, birthday and what you talked about</span
+        >. Next time it’s “Hi Sophie, how was Lisbon?” instead of “Hey… you!”
+      </p>
 
-    <StoreBadges />
+      <ul class="tags flex w-full flex-wrap justify-center gap-2">
+        {
+          tags.map((tag) => (
+            <li class="tag flex items-center gap-[5px] rounded-full border border-border bg-inverse py-[5px] pr-[11px] pl-2 text-[13px] leading-[1.5] font-semibold text-primary">
+              {tag.icon === 'swiss' ? (
+                <span class="tag-icon swiss" aria-hidden="true" />
+              ) : (
+                <img src={tag.icon} alt="" width="18" height="18" class="tag-icon" />
+              )}
+              {tag.label}
+            </li>
+          ))
+        }
+      </ul>
 
-    <a
-      href={`#${ANCHORS.desktop}`}
-      class="flex items-center gap-1.5 text-button text-primary transition-colors hover:text-brand-red lg:gap-2"
-    >
-      See the web dashboard
-      <img src={arrowRight} alt="" width="18" height="18" class="size-4 lg:size-[18px]" />
-    </a>
+      <StoreBadges />
 
-    <ul class="flex flex-col items-center gap-2 whitespace-nowrap lg:flex-row lg:gap-7">
-      <CheckItem>Free forever on your phone</CheckItem>
-      <CheckItem>No account, no ads</CheckItem>
-      <CheckItem>Android, iPhone &amp; web</CheckItem>
-    </ul>
-  </div>
-
-  <div class="stage-wrap">
-    <div class="stage">
-      <img src={rings} alt="" width="1440" height="1300" class="rings-desktop" />
-      <span class="orbit orbit-1" aria-hidden="true"></span>
-      <span class="orbit orbit-2" aria-hidden="true"></span>
-      <span class="orbit orbit-3" aria-hidden="true"></span>
-
-      <div class="browser">
-        <div class="browser-bar" aria-hidden="true">
-          <span class="dot dot-red"></span>
-          <span class="dot dot-yellow"></span>
-          <span class="dot dot-green"></span>
-          <span class="browser-url">app.diktafon.ch/contacts/sophie-lang</span>
-        </div>
-        <Picture
-          src={webScreen}
-          formats={['avif']}
-          fallbackFormat="webp"
-          widths={[400, 660, 800, 1060, 1600, 2120]}
-          sizes="(min-width: 1440px) 1060px, (min-width: 1024px) 74vw, (min-width: 480px) 406px, 85vw"
-          alt="Diktafon web dashboard with the contact list and Sophie Lang's profile: birthday, meeting notes, circle and contact details."
-          loading="eager"
-          fetchpriority="high"
-          class="browser-screen"
-        />
+      <div class="meta flex flex-col items-center gap-[18px]">
+        <p class="pricing text-body-s whitespace-nowrap text-secondary">
+          Free on your phone. Pro from CHF {PRICES.pro.yearly} per year.
+        </p>
+        <a
+          href={`#${ANCHORS.desktop}`}
+          class="dashboard-link flex items-center gap-1.5 text-button whitespace-nowrap text-primary transition-colors hover:text-brand-red"
+        >
+          See the web dashboard
+          <img src={arrowRight} alt="" width="18" height="18" class="size-4" />
+        </a>
       </div>
+    </div>
 
-      <div class="phone">
-        <div class="phone-screen">
+    <div class="stage-wrap">
+      <div class="stage">
+        <span class="orbit orbit-1" aria-hidden="true"></span>
+        <span class="orbit orbit-2" aria-hidden="true"></span>
+        <span class="orbit orbit-3" aria-hidden="true"></span>
+
+        <div class="browser">
+          <div class="browser-bar" aria-hidden="true">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="browser-url">app.diktafon.ch/contacts/sophie-lang</span>
+          </div>
           <Picture
-            src={phoneScreen}
+            src={webScreen}
             formats={['avif']}
             fallbackFormat="webp"
-            widths={[240, 360, 480, 686, 767]}
-            sizes="(min-width: 1440px) 343px, (min-width: 1024px) 24vw, (min-width: 480px) 236px, 49vw"
-            alt="Diktafon app on a phone showing Sophie Lang: photo, job, relationship, birthday and meeting notes."
+            widths={[400, 660, 806, 1060, 1612, 1920]}
+            sizes="(min-width: 1440px) 806px, (min-width: 1024px) 56vw, (min-width: 480px) 406px, 85vw"
+            alt="Diktafon web dashboard with the contact list and Sophie Lang's profile: birthday, meeting notes, circle and contact details."
             loading="eager"
+            fetchpriority="high"
+            class="browser-screen"
           />
         </div>
-        <span class="phone-button phone-button-1" aria-hidden="true"></span>
-        <span class="phone-button phone-button-2" aria-hidden="true"></span>
-      </div>
 
-      <Chip icon="event" class="chip-event">Met at Zurich Design Week</Chip>
-      <Chip icon="cake" class="chip-cake">Birthday in 12 days</Chip>
-      <Chip icon="clock" class="chip-clock">Last met 3 weeks ago</Chip>
+        <div class="phone">
+          <div class="phone-screen">
+            <Picture
+              src={phoneScreen}
+              formats={['avif']}
+              fallbackFormat="webp"
+              widths={[240, 360, 480, 686, 824]}
+              sizes="(min-width: 1440px) 206px, (min-width: 1024px) 15vw, (min-width: 480px) 236px, 49vw"
+              alt="Diktafon app on a phone showing Sophie Lang: photo, job, relationship, birthday and meeting notes."
+              loading="eager"
+            />
+          </div>
+          <span class="phone-button phone-button-1" aria-hidden="true"></span>
+          <span class="phone-button phone-button-2" aria-hidden="true"></span>
+        </div>
+
+        <Chip icon="event" class="chip-event">Met at Zurich Design Week</Chip>
+        <Chip icon="spark" class="chip-spark">Ask her about Lisbon</Chip>
+        <Chip icon="cake" class="chip-cake">Birthday in 12 days</Chip>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
+  /* The section is the size container for both the copy and the stage (cqw). */
+  .hero {
+    container-type: inline-size;
+  }
+
+  /* ---------- Copy: phones and tablets (Figma "Hero copy" 40:3229) ---------- */
+  .tag-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+  /* Figma "Icon / swiss": rounded red square, white cross from two bars. */
+  .swiss {
+    position: relative;
+    border-radius: 22%;
+    background: var(--color-brand-red);
+  }
+  .swiss::before,
+  .swiss::after {
+    content: '';
+    position: absolute;
+    background: #fff;
+  }
+  .swiss::before {
+    left: 22.2%;
+    top: 40%;
+    width: 55.6%;
+    height: 20%;
+  }
+  .swiss::after {
+    left: 40%;
+    top: 22.2%;
+    width: 20%;
+    height: 55.6%;
+  }
+
   /* ---------- Stage: phones and tablets (Figma frame "Devices", 390 × 500) ---------- */
   .stage-wrap {
-    container-type: inline-size;
     margin-top: 28px;
   }
   .stage {
@@ -117,9 +185,6 @@ import { ANCHORS } from '../../config';
     margin-inline: auto;
   }
 
-  .rings-desktop {
-    display: none;
-  }
   .orbit {
     position: absolute;
     border: 1.5px solid rgb(217 58 31 / 0.12);
@@ -246,117 +311,200 @@ import { ANCHORS } from '../../config';
     left: calc(170 * var(--u));
     top: calc(330 * var(--u));
   }
-  .stage :global(.chip-clock) {
+  .stage :global(.chip-spark) {
     display: none;
   }
 
-  /* ---------- Stage from lg (Figma "Home · Desktop 1440", from y = 604) ---------- */
+  /* ---------- From lg: two columns on a 1440 × 880 frame (Figma 17:638) ---------- */
   @media (width >= 64rem) {
+    .hero-inner {
+      --u: calc(min(100cqw, 1440px) / 1440);
+      /* Text and controls never shrink below 13/15 of their design size. */
+      --t: max(var(--u), 0.8667px);
+      position: relative;
+      max-width: 1440px;
+      min-height: calc(880 * var(--u));
+      margin-inline: auto;
+    }
+
+    /* Hero copy: x 72, y 88, 600 wide */
+    .copy {
+      align-items: flex-start;
+      gap: max(18px, calc(26 * var(--u)));
+      width: calc(672 * var(--u));
+      padding: calc(88 * var(--u)) 0 calc(118 * var(--u)) calc(72 * var(--u));
+      text-align: left;
+    }
+    .eyebrow {
+      gap: calc(10 * var(--t));
+      padding: calc(9 * var(--t)) calc(16 * var(--t)) calc(9 * var(--t)) calc(12 * var(--t));
+      font-size: calc(14 * var(--t));
+    }
+    .eyebrow-dot {
+      width: calc(10 * var(--t));
+      height: calc(10 * var(--t));
+    }
+    .title {
+      align-items: flex-start;
+      gap: calc(8 * var(--u));
+      font-size: calc(92 * var(--u));
+    }
+    .highlight {
+      padding: calc(2 * var(--u)) calc(26 * var(--u)) calc(12 * var(--u));
+      border-radius: calc(22 * var(--u));
+    }
+    .lead {
+      font-size: max(16px, calc(20 * var(--u)));
+    }
+    .tags {
+      justify-content: flex-start;
+      gap: calc(10 * var(--t));
+      padding-top: calc(4 * var(--t));
+    }
+    .tag {
+      gap: calc(8 * var(--t));
+      padding: calc(8 * var(--t)) calc(15 * var(--t)) calc(8 * var(--t)) calc(11 * var(--t));
+      font-size: calc(15 * var(--t));
+    }
+    .tag-icon {
+      width: calc(18 * var(--t));
+      height: calc(18 * var(--t));
+    }
+    .meta {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px calc(20 * var(--t));
+    }
+    .pricing {
+      font-size: calc(15 * var(--t));
+    }
+    .dashboard-link {
+      gap: calc(8 * var(--t));
+      font-size: calc(16 * var(--t));
+    }
+    .dashboard-link img {
+      width: calc(18 * var(--t));
+      height: calc(18 * var(--t));
+    }
+
+    /* Devices sit on the same frame, behind the copy. */
     .stage-wrap {
+      position: absolute;
+      inset: 0;
       margin-top: 0;
+      pointer-events: none;
     }
     .stage {
       --u: calc(min(100cqw, 1440px) / 1440);
       --chip-px: var(--u);
       width: calc(1440 * var(--u));
-      height: calc(696 * var(--u));
-      margin-top: calc(-6 * var(--u));
+      height: calc(880 * var(--u));
+      margin-inline: 0;
     }
 
+    /* Closeness rings, centred at x 1080, y 440 */
     .orbit {
-      display: none;
+      border-width: max(1.5px, calc(2 * var(--u)));
     }
-    .rings-desktop {
-      display: block;
-      position: absolute;
-      left: 0;
-      top: calc(-604 * var(--u));
-      width: calc(1440 * var(--u));
-      height: calc(1300 * var(--u));
-      max-width: none;
-      pointer-events: none;
+    .orbit-1 {
+      left: calc(830 * var(--u));
+      top: calc(190 * var(--u));
+      width: calc(500 * var(--u));
+      height: calc(500 * var(--u));
+    }
+    .orbit-2 {
+      left: calc(690 * var(--u));
+      top: calc(50 * var(--u));
+      width: calc(780 * var(--u));
+      height: calc(780 * var(--u));
+    }
+    .orbit-3 {
+      left: calc(550 * var(--u));
+      top: calc(-90 * var(--u));
+      width: calc(1060 * var(--u));
+      height: calc(1060 * var(--u));
     }
 
     .browser {
-      left: calc(250 * var(--u));
-      top: calc(70 * var(--u));
-      width: calc(1060 * var(--u));
-      border-radius: calc(16 * var(--u));
+      left: calc(730 * var(--u));
+      top: calc(110 * var(--u));
+      width: calc(805.6 * var(--u));
+      border-radius: calc(12.16 * var(--u));
       box-shadow:
         0 0 0 1px #404040,
-        0 calc(40 * var(--u)) calc(100 * var(--u)) #1a0a0559;
+        0 calc(30.4 * var(--u)) calc(76 * var(--u)) #1a0a0559;
     }
     .browser-bar {
-      height: calc(46 * var(--u));
+      height: calc(35.72 * var(--u));
     }
     .dot {
-      top: calc(17 * var(--u));
-      width: calc(11 * var(--u));
-      height: calc(11 * var(--u));
+      top: calc(13.68 * var(--u));
+      width: calc(8.36 * var(--u));
+      height: calc(8.36 * var(--u));
     }
     .dot-red {
-      left: calc(15 * var(--u));
+      left: calc(12.16 * var(--u));
     }
     .dot-yellow {
-      left: calc(33 * var(--u));
+      left: calc(25.84 * var(--u));
     }
     .dot-green {
-      left: calc(51 * var(--u));
+      left: calc(39.52 * var(--u));
     }
     .browser-url {
-      top: calc(10.5 * var(--u));
-      width: calc(340 * var(--u));
-      height: calc(24 * var(--u));
-      border-radius: calc(12 * var(--u));
-      font-size: calc(12 * var(--u));
-      line-height: calc(24 * var(--u));
+      top: calc(8.74 * var(--u));
+      width: calc(258.4 * var(--u));
+      height: calc(18.24 * var(--u));
+      border-radius: calc(9.12 * var(--u));
+      font-size: calc(9.12 * var(--u));
+      line-height: calc(18.24 * var(--u));
     }
 
     .phone {
-      left: calc(96 * var(--u));
-      top: 0;
-      width: calc(361.76 * var(--u));
-      height: calc(787.44 * var(--u));
-      border-width: calc(1.7 * var(--u));
-      border-radius: calc(45.56 * var(--u));
-      box-shadow: 0 calc(17 * var(--u)) calc(20.4 * var(--u)) #1a0a0559;
+      left: calc(700 * var(--u));
+      top: calc(322 * var(--u));
+      width: calc(217.2 * var(--u));
+      height: calc(472.78 * var(--u));
+      border-width: calc(1.021 * var(--u));
+      border-radius: calc(27.354 * var(--u));
+      box-shadow: 0 calc(10.207 * var(--u)) calc(12.248 * var(--u)) #1a0a0559;
     }
     .phone-screen {
-      left: calc(7.82 * var(--u));
-      top: calc(10.54 * var(--u));
-      width: calc(342.72 * var(--u));
-      height: calc(762.96 * var(--u));
-      border-radius: calc(36.04 * var(--u));
+      left: calc(4.69 * var(--u));
+      top: calc(6.33 * var(--u));
+      width: calc(205.768 * var(--u));
+      height: calc(458.08 * var(--u));
+      border-radius: calc(21.638 * var(--u));
     }
     .phone-button {
       display: block;
       position: absolute;
-      left: calc(359.38 * var(--u));
-      width: calc(3.4 * var(--u));
-      border-radius: calc(1.36 * var(--u));
+      left: calc(215.77 * var(--u));
+      width: calc(2.04 * var(--u));
+      border-radius: calc(0.82 * var(--u));
       background: #292929;
     }
     .phone-button-1 {
-      top: calc(188.7 * var(--u));
-      height: calc(51 * var(--u));
+      top: calc(113.29 * var(--u));
+      height: calc(30.62 * var(--u));
     }
     .phone-button-2 {
-      top: calc(256.7 * var(--u));
-      height: calc(85 * var(--u));
+      top: calc(154.12 * var(--u));
+      height: calc(51.03 * var(--u));
     }
 
     .stage :global(.chip-event) {
-      left: calc(300 * var(--u));
-      top: calc(110 * var(--u));
+      left: calc(990 * var(--u));
+      top: calc(36 * var(--u));
+    }
+    .stage :global(.chip-spark) {
+      display: flex;
+      left: calc(1118 * var(--u));
+      top: calc(498 * var(--u));
     }
     .stage :global(.chip-cake) {
-      left: calc(40 * var(--u));
-      top: calc(400 * var(--u));
-    }
-    .stage :global(.chip-clock) {
-      display: flex;
-      left: calc(1110 * var(--u));
-      top: calc(220 * var(--u));
+      left: calc(836 * var(--u));
+      top: calc(650 * var(--u));
     }
   }
 </style>

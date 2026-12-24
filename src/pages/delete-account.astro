@@ -32,12 +32,21 @@ const mail = `mailto:${COMPANY.email}?subject=${encodeURIComponent('Delete my Di
   <h2>What is deleted</h2>
   <p>
     Your account and everything stored in the cloud are deleted permanently and immediately: contacts,
-    notes, tags, relationships, photos, voice memos and settings. This cannot be undone.
+    notes, tags, relationships, photos, voice memos, settings, proofs of purchase and your sign-in. This
+    cannot be undone.
   </p>
-  <p>
-    We keep only what the law requires us to keep, such as invoices for paid subscriptions (in Switzerland
-    generally for 10 years).
-  </p>
+  <p>Two things remain:</p>
+  <ul>
+    <li>
+      Invoices and payment records for subscriptions paid in the web app. Our payment provider Stripe keeps
+      them for 10 years, because Swiss law requires us to keep accounting records.
+    </li>
+    <li>
+      A pseudonymised entry (a hash of your email address, your account ID and the start date) if you used
+      the free trial week in the web app, so that the same address cannot start it again. See the{' '}
+      <a href="/privacy">privacy policy</a>, section 6.
+    </li>
+  </ul>
 
   <h2>Subscriptions</h2>
   <ul>

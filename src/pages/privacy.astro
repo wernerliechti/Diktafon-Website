@@ -1,4 +1,7 @@
 ---
+// Privacy policy for the website, the apps and the web app.
+// Facts from the code as of December 2026 (see the dictaphone repo): no
+// analytics, no Crashlytics, no ad SDKs; AI only through our Cloud Functions.
 import TextLayout from '../layouts/TextLayout.astro';
 import { APP_URL, COMPANY } from '../config';
 
@@ -7,224 +10,338 @@ const mail = `mailto:${COMPANY.email}`;
 
 <TextLayout
   title="Privacy policy | Diktafon"
-  description="How Diktafon handles your data on the website, in the apps for iPhone and Android and in the web app. Data stored in Zurich, Switzerland."
+  description="How Diktafon handles your data on the website, in the apps for iPhone and Android and in the web app: what we store, where, for how long, and your rights."
   heading="Privacy policy"
-  updated="21 December 2026"
+  updated="24 December 2026"
 >
   <p>
-    This privacy policy explains which personal data we process when you visit diktafon.ch and when you
-    use the Diktafon apps for iPhone and Android and the web app at app.diktafon.ch. It is based on the
-    Swiss Federal Act on Data Protection (FADP) and, where it applies, the EU General Data Protection
+    This privacy policy explains how {COMPANY.name} processes personal data when you visit diktafon.ch and
+    when you use Diktafon: the apps for Android and iPhone and the web app at app.diktafon.ch. It is based
+    on the Swiss Federal Act on Data Protection (FADP) and, where it applies, the EU General Data Protection
     Regulation (GDPR).
   </p>
 
   <h2>1. Who is responsible</h2>
+  <p>Diktafon is a service of:</p>
   <address>
     {COMPANY.name}<br />
     {COMPANY.street}, {COMPANY.postalCode} {COMPANY.city}, {COMPANY.country}<br />
     Email: <a href={mail}>{COMPANY.email}</a>
   </address>
-  <p>Write to this address for all questions about data protection and to exercise your rights.</p>
+  <p>Write to this address for all questions about data protection and to exercise your rights (section 15).</p>
 
   <h2>2. In short</h2>
   <ul>
-    <li>Without an account (Free), your contacts and notes stay on your phone. We do not receive them.</li>
     <li>
-      With an account (Pro and Unlimited), your data is synchronised through Google Firebase. The database
-      and our server functions run in Zurich, Switzerland.
+      Without an account (Free), your contacts, notes, photos and voice memos stay on your phone. We do not
+      receive them.
     </li>
     <li>
-      AI features send the recording, photo or text you choose to OpenAI for processing. OpenAI does not
-      use this data to train its models.
+      With an account (Pro, Unlimited or the free trial week), your data is synchronised through Google
+      Firebase. The database and our server functions run in Zurich, Switzerland.
     </li>
-    <li>We do not sell data, show no ads and use no tracking cookies.</li>
+    <li>
+      AI features are only available with a paid plan or during the free trial week. They send the
+      recording, photo or text you choose through our server in Zurich to OpenAI. OpenAI does not use it to
+      train its models.
+    </li>
+    <li>
+      We use no analytics, no crash reporting, no advertising and no tracking, neither on the website nor in
+      the apps. We do not sell data.
+    </li>
   </ul>
 
   <h2>3. This website</h2>
   <p>
     The website is hosted on Firebase Hosting, a service of Google, and delivered through Google's
-    worldwide network of servers. When you open a page, your browser sends technical data such as your
-    IP address, the page requested, date and time, browser and operating system. Google processes this
-    data to deliver the website and to protect it against attacks.
+    worldwide network of servers. When you open a page, your browser sends technical data: IP address, page
+    requested, date and time, browser and operating system. Google processes this data to deliver the
+    website and to protect it against attacks. We do not use it to identify visitors.
   </p>
   <p>
-    We use no analytics or tracking tools on this website.
-  </p>
-  <p>
-    The website sets no cookies. When you follow a link to the App Store, Google Play or LinkedIn, the
-    privacy policy of that provider applies.
+    The website sets no cookies and uses no analytics or tracking tools. When you follow a link to the App
+    Store, Google Play or LinkedIn, the privacy policy of that provider applies.
   </p>
 
   <h2>4. The app without an account (Free)</h2>
   <p>
-    You can use Diktafon on your phone without an account. Contacts, notes, tags, photos, reminders and
-    everything else you enter are stored only on your device. We have no access to them. If you delete the
-    app, this data is deleted too.
+    You can use Diktafon on your phone without an account. Contacts, notes, tags, photos, voice memos,
+    reminders and everything else you enter are stored only on your device. We have no access to them.
+    There is no cloud backup, and the app is excluded from Android's automatic backup. If you delete the
+    app or lose your phone, this data is gone.
   </p>
-  <p>Some features use your phone, always only when you start them:</p>
+  <p>The app uses these permissions, always only when you start the feature and only with your consent:</p>
   <ul>
+    <li><strong>Microphone:</strong> to record voice memos.</li>
+    <li><strong>Camera and photos:</strong> to add a profile photo or take a picture of a business card.</li>
     <li>
-      <strong>Import from your phone contacts:</strong> with your permission, the app copies the contacts
-      you select into Diktafon. Nothing is sent to us.
+      <strong>Contacts:</strong> to import the contacts you select from your phone's address book.
     </li>
-    <li>
-      <strong>Camera and photos:</strong> to add a profile photo or scan a business card. The images stay on
-      your device unless you use an AI feature (section 6).
-    </li>
-    <li>
-      <strong>Notifications:</strong> reminders for birthdays and contacts are scheduled on your phone.
-    </li>
-    <li>
-      <strong>Assigning gender from first names</strong> uses a list built into the app. Nothing leaves your
-      device.
-    </li>
+    <li><strong>Notifications:</strong> reminders for birthdays and contacts, scheduled on your phone.</li>
   </ul>
   <p>
-    <strong>LinkedIn:</strong> if you connect LinkedIn, you sign in on LinkedIn's own page. Our server in
-    Zurich completes the sign-in on behalf of the app, because LinkedIn requires a secret key that cannot
-    be stored in an app; it does not keep the data. The app then loads your connections from LinkedIn
-    (for example names, positions, companies and profile photos) and saves them in Diktafon. We never see
-    your LinkedIn password. LinkedIn's privacy policy applies to your use of LinkedIn.
+    You can withdraw a permission at any time in your phone's settings. Imports from a CSV file and from your
+    address book run on your device; nothing is sent to us. Assigning gender from first names uses a list
+    built into the app.
   </p>
   <p>
-    When you download the app, Apple (App Store) or Google (Google Play) process data about you under
-    their own privacy policies. We receive anonymous statistics from them, for example the number of
-    downloads.
+    <strong>LinkedIn import:</strong> you sign in on LinkedIn's own page. The app then loads your connections
+    (for example names, positions, companies and profile photos) through LinkedIn's official data
+    portability interface and saves them on your device. One request runs through our server in Zurich to
+    complete the sign-in, because LinkedIn requires a secret key that cannot be stored in an app. Our server
+    does not keep this data, and we never see your LinkedIn password. LinkedIn's privacy policy applies to
+    your use of LinkedIn.
+  </p>
+  <p>
+    AI features are not available without an account. When you download the app, Apple (App Store) or
+    Google (Google Play) process data about you under their own privacy policies. We receive anonymous
+    statistics from them, for example the number of downloads.
   </p>
 
-  <h2>5. Your account (Pro and Unlimited)</h2>
+  <h2>5. Your account (Pro, Unlimited, free trial week)</h2>
   <p>
-    Pro and Unlimited require an account. To create it we process your email address and a password. The
-    password is stored only as a secure hash. We send you emails to confirm your address and to reset
-    your password, and important messages about your account or subscription.
+    Pro, Unlimited and the free trial week require an account. With an account, your data is synchronised so
+    that you can use it on all your devices and in the web app. We use Google Firebase (Google LLC, USA, and
+    its affiliates):
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Data</th>
+        <th scope="col">Service</th>
+        <th scope="col">Location</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Email address, password (stored only as a secure hash), whether your address is confirmed</td>
+        <td>Firebase Authentication</td>
+        <td>Not limited to one region, the USA is possible</td>
+      </tr>
+      <tr>
+        <td>Contacts with all their details, notes and meeting notes, tags, relationships, reminders</td>
+        <td>Cloud Firestore</td>
+        <td>Zurich, Switzerland</td>
+      </tr>
+      <tr>
+        <td>Profile photos and voice memos</td>
+        <td>Cloud Storage for Firebase</td>
+        <td>Zurich, Switzerland</td>
+      </tr>
+      <tr>
+        <td>Plan, number of AI actions and contacts, free trial status</td>
+        <td>Cloud Firestore</td>
+        <td>Zurich, Switzerland</td>
+      </tr>
+      <tr>
+        <td>Server functions (AI, payments, LinkedIn sign-in)</td>
+        <td>Cloud Functions</td>
+        <td>Zurich, Switzerland</td>
+      </tr>
+      <tr>
+        <td>Web app</td>
+        <td>Firebase Hosting</td>
+        <td>Worldwide network of servers</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Firebase Authentication also sends the emails to confirm your address and to reset your password. We
+    send you important messages about your account or subscription by email.
   </p>
   <p>
-    With an account, your data is synchronised and backed up so that you can use it on all your devices
-    and in the web app. This includes your contacts and their details, notes and meeting notes, tags,
-    relationships, reminders, photos and voice memos, as well as settings, badges and how many AI actions
-    you have used.
-  </p>
-  <p>
-    We use Google Firebase (Google LLC, USA, and its affiliates) for this. The database (Cloud Firestore)
-    and our server functions (Cloud Functions) run in Google's data centre in Zurich, Switzerland
-    (europe-west6). Photos and voice memos are stored in Google Cloud Storage. Some Firebase services, in
-    particular sign-in (Firebase Authentication), may also process data in other countries, including
-    the USA. The data is encrypted in transit and at rest, and access rules make sure that only you can
-    read your data.
-  </p>
-
-  <h2>6. AI features</h2>
-  <p>
-    Pro and Unlimited include AI features: creating contacts and meeting notes from speech, adding family
-    members by voice, reading business cards and enriching imported contacts. When you use one of them,
-    the app sends the recording, image or text to our server in Zurich, which forwards it to OpenAI
-    (OpenAI, L.L.C., USA) for transcription and analysis. The result comes back to the app, where you can
-    check and change it before saving.
-  </p>
-  <p>
-    According to its terms for business customers, OpenAI does not use this data to train its models and
-    keeps it for at most 30 days to detect abuse, unless the law requires otherwise. Our server does not
-    store the recording or image after processing; a voice memo you keep with a contact is stored with
-    your synchronised data (section 5).
-  </p>
-  <p>
-    AI results can be wrong. Please check names and details before saving them.
-  </p>
-
-  <h2>7. Payments</h2>
-  <p>
-    <strong>In the web app</strong>, payments are processed by Stripe (Stripe Payments Europe Ltd.,
-    Ireland, and Stripe, Inc., USA). Stripe receives your payment details, email address and billing
-    country. We do not receive your full card details. We store your Stripe customer number and the
-    status of your subscription.
-  </p>
-  <p>
-    <strong>In the apps</strong>, you pay through Apple or Google. They process your payment details. We
-    receive confirmation of your purchase, which our server checks with Apple or Google, so that your
-    plan is active on all your devices.
-  </p>
-  <p>
-    We keep invoices and payment records for as long as the law requires (in Switzerland, generally 10
-    years).
-  </p>
-
-  <h2>8. Information about other people</h2>
-  <p>
-    Diktafon is made for keeping information about people you know. You decide what you write down. Please
-    only record what you would be comfortable for the person to know about, and treat sensitive
-    information (for example about health) with particular care. If someone asks you to delete
-    information about them, you can do so at any time.
+    If your subscription ends, your account and data remain. You can read your data, and you can edit it
+    again when you subscribe again.
   </p>
 
-  <h2>9. Service providers and transfers abroad</h2>
+  <h2>6. Free trial week</h2>
+  <p>
+    <strong>In the apps</strong>, a Pro subscription starts with a free week. Apple or Google handle the
+    trial as part of the subscription and make sure each of their accounts uses it only once.
+  </p>
+  <p>
+    <strong>In the web app</strong>, an account without a previous trial or subscription can start a free
+    trial week without a subscription. It requires a confirmed email address. For 7 days, AI features work in
+    the web app and on your phone, with up to 30 AI actions. To keep using them afterwards, you need Pro.
+  </p>
+  <p>
+    So that each email address gets the free trial week in the web app only once, we store a hash (SHA-256)
+    of your email address together with your account ID and the start date. This entry remains after you
+    delete your account. It is pseudonymised, not anonymous: anyone who knows your email address can compute
+    the same hash. We keep it for as long as we offer a free trial, to prevent abuse (legitimate interest).
+  </p>
+
+  <h2>7. AI features</h2>
+  <p>
+    AI features are available with Pro, Unlimited and during the free trial week: creating contacts and
+    meeting notes from speech, adding family members by voice, reading business cards and enriching imported
+    contacts. The app never calls an AI service directly. Every request goes to our server functions in
+    Zurich, which first check your plan and then forward the recording, image or text to OpenAI for
+    transcription and extraction. The result comes back to the app, where you can check and change it before
+    saving.
+  </p>
+  <p>
+    Under OpenAI's data processing addendum, data from Switzerland and the EEA is processed by OpenAI Ireland
+    Limited (Ireland) and may be transferred to OpenAI, L.L.C. (USA). According to OpenAI's terms for API
+    customers, the data is not used to train models and is kept for up to 30 days to detect abuse, unless the
+    law requires otherwise. Our server does not store the recording or image after processing; a voice memo
+    you keep with a contact is stored with your synchronised data (section 5).
+  </p>
+  <p>AI results can be wrong. Please check names and details before saving them.</p>
+
+  <h2>8. Payments</h2>
+  <p>
+    <strong>In the web app</strong>, payments are processed by Stripe (Stripe Payments Europe Ltd., Ireland,
+    and Stripe, Inc., USA). Stripe stores your name, payment details and invoices. We do not receive your
+    card details; we store only your Stripe customer ID and the status of your subscription. Stripe keeps
+    invoices and payment records also after you delete your account, because we are required to keep
+    accounting records for 10 years (Art. 958f of the Swiss Code of Obligations).
+  </p>
+  <p>
+    <strong>In the apps</strong>, you pay through Apple or Google. They process your payment details under
+    their own privacy policies. We store only the proof of purchase, which our server checks with Apple or
+    Google so that your plan is active on all your devices.
+  </p>
+
+  <h2>9. Information about other people</h2>
+  <p>
+    Diktafon is made for keeping information about people you know. You decide what you write down, and you
+    are responsible for it. Please only record what you would be comfortable for the person to know about.
+    Be particularly careful with sensitive information, for example about health, religion or political
+    views. With an account, it is stored in the cloud (section 5), and if you use an AI feature, it is sent to
+    OpenAI (section 7). If someone asks you to delete information about them, you can do so at any time.
+  </p>
+
+  <h2>10. Service providers and transfers abroad</h2>
   <p>We share data only with the providers we need to run Diktafon:</p>
   <table>
     <thead>
       <tr>
         <th scope="col">Provider</th>
         <th scope="col">Purpose</th>
-        <th scope="col">Location</th>
+        <th scope="col">Countries</th>
+        <th scope="col">Safeguard</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td>Google (Firebase)</td><td>Account, sync, storage, server functions, hosting of this website</td><td>Switzerland, USA, worldwide</td></tr>
-      <tr><td>OpenAI</td><td>Transcription and AI analysis</td><td>USA</td></tr>
-      <tr><td>Stripe</td><td>Payments in the web app</td><td>Ireland, USA</td></tr>
-      <tr><td>Apple, Google</td><td>App distribution and in-app purchases</td><td>USA, Ireland</td></tr>
-      <tr><td>LinkedIn</td><td>Import of your connections, if you connect it</td><td>Ireland, USA</td></tr>
+      <tr>
+        <td>Google (Firebase)</td>
+        <td>Account, sync, storage, server functions, emails, hosting of the website and web app</td>
+        <td>Switzerland; USA possible for sign-in; worldwide for hosting</td>
+        <td>Data Privacy Framework</td>
+      </tr>
+      <tr>
+        <td>OpenAI</td>
+        <td>Transcription and AI extraction</td>
+        <td>Ireland, USA</td>
+        <td>Standard contractual clauses</td>
+      </tr>
+      <tr>
+        <td>Stripe</td>
+        <td>Payments in the web app</td>
+        <td>Ireland, USA</td>
+        <td>Data Privacy Framework or standard contractual clauses</td>
+      </tr>
+      <tr>
+        <td>Apple, Google</td>
+        <td>App distribution and in-app purchases</td>
+        <td>Ireland, USA</td>
+        <td>Data Privacy Framework or standard contractual clauses</td>
+      </tr>
+      <tr>
+        <td>LinkedIn</td>
+        <td>Sign-in for importing your connections, if you use it</td>
+        <td>Ireland, USA</td>
+        <td>LinkedIn's own safeguards</td>
+      </tr>
     </tbody>
   </table>
   <p>
-    The USA does not have the same level of data protection as Switzerland and the EU. Where a provider
-    is certified under the Swiss-US and EU-US Data Privacy Framework, transfers are based on it; otherwise
-    we rely on the standard contractual clauses approved by the European Commission and recognised by the
-    Swiss Federal Data Protection and Information Commissioner.
+    Switzerland recognises the EU and EEA, including Ireland, as providing adequate data protection. The USA
+    is recognised only for companies certified under the Swiss-US Data Privacy Framework. Google LLC is
+    certified. Where a provider is not certified, as is the case for OpenAI, the transfer is based on the
+    standard contractual clauses of the European Commission (2021), as recognised by the Swiss Federal Data
+    Protection and Information Commissioner.
   </p>
 
-  <h2>10. Legal basis (GDPR)</h2>
-  <p>
-    If the GDPR applies, we process your data to provide the service you signed up for (Art. 6(1)(b)
-    GDPR), to meet legal obligations such as keeping accounting records (Art. 6(1)(c)), and for our
-    legitimate interest in a secure, working website and service (Art. 6(1)(f)). Access to your phone
-    contacts, camera, microphone and notifications is based on your permission, which you can withdraw in
-    your phone's settings at any time.
-  </p>
-
-  <h2>11. How long we keep data</h2>
+  <h2>11. Purposes and legal basis</h2>
+  <p>We process personal data for these purposes. If the GDPR applies, the legal basis is given in brackets:</p>
   <ul>
-    <li>Data on your phone: until you delete it or the app.</li>
     <li>
-      Data in your account: as long as your account exists. If your subscription ends, your data stays
-      readable, and you can edit it again when you subscribe again.
+      To provide Diktafon: your account, sync, AI features and payments (performance of a contract, Art.
+      6(1)(b) GDPR).
     </li>
-    <li>Payment records: as long as the law requires.</li>
+    <li>
+      To keep the website and the service secure and working, and to prevent abuse of the free trial week
+      (legitimate interest, Art. 6(1)(f) GDPR).
+    </li>
+    <li>
+      To use your phone's microphone, camera, photos, contacts and notifications (your consent, Art. 6(1)(a)
+      GDPR, which you can withdraw in your phone's settings).
+    </li>
+    <li>To keep accounting records (legal obligation, Art. 6(1)(c) GDPR).</li>
   </ul>
 
-  <h2>12. Deleting your account</h2>
+  <h2>12. How long we keep data</h2>
+  <ul>
+    <li>Data on your phone: until you delete it or the app.</li>
+    <li>Data in your account: until you delete your account (section 14).</li>
+    <li>Data sent to OpenAI: up to 30 days, unless the law requires longer.</li>
+    <li>Free trial entry (hash of your email address): as long as we offer a free trial (section 6).</li>
+    <li>Invoices and payment records: 10 years (Art. 958f of the Swiss Code of Obligations).</li>
+    <li>Emails to our support: as long as we need them to answer your request.</li>
+  </ul>
+
+  <h2>13. Security</h2>
+  <p>
+    Data is encrypted in transit (HTTPS) and on Google's servers. Passwords are stored only as a secure hash.
+    Access rules make sure that only you can read your data, and our server functions check every request
+    before processing it. Access to the systems is limited to the people who need it to run Diktafon.
+  </p>
+
+  <h2>14. Deleting your account</h2>
   <p>
     You can delete your account at any time in the app (Settings) or in the web app at{' '}
-    <a href={`${APP_URL}/settings`}>app.diktafon.ch/settings</a>. This permanently deletes your account
-    and everything stored in the cloud: contacts, notes, tags, photos and voice memos. A subscription paid
-    in the web app is cancelled automatically. A subscription bought through the App Store or Google Play
-    must be cancelled there. See <a href="/delete-account">Delete your account</a> for step-by-step
+    <a href={`${APP_URL}/settings`}>app.diktafon.ch/settings</a>. This permanently deletes your account and
+    everything stored in the cloud: contacts, notes, tags, photos, voice memos, proofs of purchase and your
+    sign-in. A subscription paid in the web app is cancelled automatically. A subscription bought through the
+    App Store or Google Play must be cancelled there.
+  </p>
+  <p>
+    Two things remain after deletion: the invoices and payment records at Stripe (section 8) and the free
+    trial entry (section 6). See <a href="/delete-account">Delete your account</a> for step-by-step
     instructions.
   </p>
 
-  <h2>13. Your rights</h2>
+  <h2>15. Your rights</h2>
   <p>
-    You can ask us which data we hold about you, have it corrected or deleted, receive a copy of it,
-    object to its processing and withdraw your consent. Write to{' '}
-    <a href={mail}>{COMPANY.email}</a>. We may ask you to prove your identity.
+    You can ask us which data we hold about you, have it corrected or deleted, and receive a copy of the data
+    you gave us in a common format. You can object to processing based on our legitimate interest and
+    withdraw your consent at any time. If the GDPR applies, you can also ask us to restrict processing.
   </p>
   <p>
-    You can also complain to a data protection authority: in Switzerland to the Federal Data Protection
-    and Information Commissioner (<a href="https://www.edoeb.admin.ch" rel="noopener">edoeb.admin.ch</a>),
-    in the EU to the authority of your country of residence.
+    Write to <a href={mail}>{COMPANY.email}</a>. We may ask you to prove your identity and will answer within
+    30 days. We cannot access data that is stored only on your phone; you can change or delete it in the app
+    yourself.
+  </p>
+  <p>
+    You can also complain to a data protection authority: in Switzerland to the Federal Data Protection and
+    Information Commissioner (<a href="https://www.edoeb.admin.ch" rel="noopener">edoeb.admin.ch</a>), in the
+    EU to the authority of your country of residence.
   </p>
 
-  <h2>14. Changes</h2>
+  <h2>16. No automated decisions</h2>
   <p>
-    We update this privacy policy when Diktafon or the law changes. The current version is always
-    available on this page. We will inform you of important changes in the app or by email.
+    We make no decisions about you based solely on automated processing (Art. 21 FADP, Art. 22 GDPR). The AI
+    fills in fields for you to check; it does not decide anything about people.
+  </p>
+
+  <h2>17. Minimum age</h2>
+  <p>Diktafon is not intended for children. You must be at least 16 years old to use it.</p>
+
+  <h2>18. Changes</h2>
+  <p>
+    We update this privacy policy when Diktafon or the law changes. The date at the top shows the current
+    version. We will inform you of important changes in the app or by email.
   </p>
 </TextLayout>

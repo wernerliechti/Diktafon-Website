@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, fontProviders, sharpImageService } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
@@ -36,6 +36,15 @@ export default defineConfig({
       options: { package: '@fontsource-variable/inter', file: 'index.css' },
     },
   ],
+
+  // sharp's defaults (AVIF 50, WebP 80) leave visible blocks in the photos
+  // inside the app screenshots. 4:4:4 keeps small red text on dark crisp.
+  image: {
+    service: sharpImageService({
+      avif: { quality: 72, chromaSubsampling: '4:4:4' },
+      webp: { quality: 88 },
+    }),
+  },
 
   vite: {
     plugins: [tailwindcss()],
