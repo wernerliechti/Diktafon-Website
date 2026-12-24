@@ -12,8 +12,8 @@ import merge from '../../assets/icons/merge.svg?url';
 import gem from '../../assets/icons/gem.svg?url';
 import lock from '../../assets/icons/lock.svg?url';
 
-// A text part is shown everywhere, or only from lg ("desktop").
-type Part = string | { desktop: string };
+// A text part is shown everywhere, only from lg ("desktop") or only below lg ("mobile").
+type Part = string | { desktop: string } | { mobile: string };
 
 const tiles: { icon: string; title: string; text: Part[] }[] = [
   {
@@ -27,9 +27,7 @@ const tiles: { icon: string; title: string; text: Part[] }[] = [
     text: [
       'A rhythm per ',
       { desktop: 'circle, importance level or ' },
-      'person, with a push reminder',
-      { desktop: ' when it is time' },
-      '.',
+      'person, with a nudge before it gets awkward.',
     ],
   },
   {
@@ -40,7 +38,10 @@ const tiles: { icon: string; title: string; text: Part[] }[] = [
   {
     icon: search,
     title: 'Full-text search',
-    text: ['Find people by notes, emails, tags or social handles', { desktop: ', with the match highlighted' }, '.'],
+    text: [
+      { desktop: 'Find people by notes, emails, tags or social handles, with the match highlighted.' },
+      { mobile: 'Notes, emails, tags and social handles.' },
+    ],
   },
   {
     icon: link,
@@ -60,7 +61,10 @@ const tiles: { icon: string; title: string; text: Part[] }[] = [
   {
     icon: lock,
     title: 'Private by default',
-    text: ['On the free plan everything stays on your device.', { desktop: ' No account, no ads.' }],
+    text: [
+      { desktop: 'On the free plan everything stays on your device. No account, no ads.' },
+      { mobile: 'Free plan stays on your device.' },
+    ],
   },
 ];
 ---
@@ -81,7 +85,13 @@ const tiles: { icon: string; title: string; text: Part[] }[] = [
             <h3 class="font-display text-[17px] leading-[1.25] font-bold text-primary lg:text-h4">{tile.title}</h3>
             <p class="text-body-s text-secondary">
               {tile.text.map((part) =>
-                typeof part === 'string' ? part : <span class="max-lg:hidden">{part.desktop}</span>,
+                typeof part === 'string' ? (
+                  part
+                ) : 'desktop' in part ? (
+                  <span class="max-lg:hidden">{part.desktop}</span>
+                ) : (
+                  <span class="lg:hidden">{part.mobile}</span>
+                ),
               )}
             </p>
           </li>

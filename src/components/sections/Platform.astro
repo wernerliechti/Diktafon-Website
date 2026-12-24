@@ -25,8 +25,8 @@ const desktopOnly = 'hidden lg:inline';
     <SectionHeader eyebrow="One memory, two screens">
       Capture on the go.{' '}<br class="max-lg:hidden" />Organize at your desk.
       <Fragment slot="intro">
-        Your phone is where you meet people. Your desktop is where you plan<span class={desktopOnly}>, clean up</span
-        >{' '}and see the big picture. With Pro, both stay in sync.
+        Your phone is where you meet people. Your desktop is where you finally sort them out. With Pro, both stay
+        in sync.
       </Fragment>
     </SectionHeader>
 
@@ -36,9 +36,9 @@ const desktopOnly = 'hidden lg:inline';
         <p class={eyebrow}>Android &amp; iPhone · free to start</p>
         <h3 class:list={[title, 'text-primary']}>Capture on your phone</h3>
         <p class:list={[body, 'text-secondary']}>
-          Meet someone, talk for a few seconds, and the contact is there.<span class={desktopOnly}
-            >{' '}Fill the gaps whenever you have a minute.</span
-          >
+          Meet someone, talk for a few seconds, and the contact is there.{' '}<span class={desktopOnly}
+            >Fill the gaps while the coffee machine does its thing.</span
+          ><span class="lg:hidden">Faster than typing their name wrong.</span>
         </p>
         <ul class={checks}>
           <li class:list={[item, 'text-primary']}>
@@ -51,7 +51,11 @@ const desktopOnly = 'hidden lg:inline';
           </li>
           <li class:list={[item, 'text-primary']}>
             <img src={check} alt="" width="20" height="20" class={tick} />
-            <span>Swipe through Cards to complete profiles</span>
+            <span
+              >Swipe through Cards to <span class={desktopOnly}>complete profiles</span><span class="lg:hidden"
+                >fill the gaps</span
+              ></span
+            >
           </li>
           <li class:list={[item, 'text-primary']}>
             <img src={check} alt="" width="20" height="20" class={tick} />
@@ -86,8 +90,8 @@ const desktopOnly = 'hidden lg:inline';
         <h3 class:list={[title, 'text-white']}>Organize on your desktop</h3>
         <p class:list={[body, 'text-white/70']}>
           Built for keyboard and mouse.{' '}<span class={desktopOnly}
-            >Work through thousands of contacts and see how everyone is connected.</span
-          ><span class="lg:hidden">See how everyone is connected.</span>
+            >Work through thousands of contacts without squinting at a phone screen.</span
+          ><span class="lg:hidden">No squinting at a phone screen.</span>
         </p>
         <ul class={checks}>
           <li class:list={[item, 'text-white']}>
@@ -108,7 +112,7 @@ const desktopOnly = 'hidden lg:inline';
           </li>
           <li class:list={[item, 'text-white max-lg:hidden']}>
             <img src={check} alt="" width="20" height="20" class={tick} />
-            <span>Every page has its own link</span>
+            <span>Always in sync with your phone</span>
           </li>
         </ul>
         <div class="visual">

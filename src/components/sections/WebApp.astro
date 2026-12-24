@@ -35,7 +35,7 @@ const checks =
     >
       Your whole network <br class="max-lg:hidden" />on the big screen.
       <Fragment slot="intro">
-        The web dashboard is where you plan, clean up and see the big picture.{' '}
+        Some things are just nicer on a big screen, like 1,248 contacts.{' '}
         <span class="max-lg:hidden">Built for keyboard and mouse, in</span><span class="lg:hidden">In</span> sync with
         your phone.
       </Fragment>
@@ -46,16 +46,15 @@ const checks =
       <div class="row">
         <div class="copy">
           <p class={eyebrow}>Contacts workspace</p>
-          <h3 class={heading}>Every contact,<br />one keystroke away.</h3>
+          <h3 class={heading}>Back from the event.<br />Sorted by dinner.</h3>
           <p class={body}>
-            List on the left, details on the right. Edit in place<span class="max-lg:hidden"
-              >, select many at once</span
-            > and undo anything.
+            Forty new faces after a two-day conference. On the big screen you tag them, merge the doubles and fill the
+            gaps in one go. By Monday, your phone knows everyone.
           </p>
           <ul class={checks}>
-            <CheckItem tone="dark">N for new, E to edit, / to search</CheckItem>
-            <CheckItem tone="dark">Tag, merge or delete in bulk</CheckItem>
-            <CheckItem tone="dark">Needs attention shows who to call next</CheckItem>
+            <CheckItem tone="dark">Sort a whole event in one sitting</CheckItem>
+            <CheckItem tone="dark">Merge the doubles, keep every detail</CheckItem>
+            <CheckItem tone="dark">Every change lands on your phone too</CheckItem>
           </ul>
         </div>
         <div class="visual">
@@ -76,17 +75,15 @@ const checks =
       <div class="row row-flip">
         <div class="copy">
           <p class={eyebrow}>Network views</p>
-          <h3 class={heading}>See how everyone<br />is connected.</h3>
+          <h3 class={heading}>Small world.<br />Now you can see it.</h3>
           <p class={body}>
-            <span class="max-lg:hidden"
-              >Your family tree, circles of closeness, importance and tag groups as interactive graphs. Drag people
-              where they belong.</span
-            ><span class="lg:hidden">Family tree, circles, importance and tag groups as interactive graphs.</span>
+            Turns out your new client plays football with your cousin’s husband. The family tree, circles and groups
+            show connections you never noticed.
           </p>
           <ul class={checks}>
-            <CheckItem tone="dark">Build your family tree with drag and drop</CheckItem>
-            <CheckItem tone="dark">Move people between circles</CheckItem>
-            <CheckItem tone="dark">Tag groups as honeycombs</CheckItem>
+            <CheckItem tone="dark">Your family tree, built by drag and drop</CheckItem>
+            <CheckItem tone="dark">Circles that show who is really close</CheckItem>
+            <CheckItem tone="dark">Groups for work, the club and the family</CheckItem>
           </ul>
         </div>
         <div class="visual">
@@ -115,21 +112,15 @@ const checks =
       <div class="row">
         <div class="copy">
           <p class={eyebrow}>Dashboard</p>
-          <h3 class={heading}>Know how your<br />network is doing.</h3>
+          <h3 class={heading}>Monday, 8:30.<br />You know who to call.</h3>
           <p class={body}>
-            <span class="max-lg:hidden"
-              >Key figures and activity over time, profile completeness, top companies and the people who need
-              attention.</span
-            ><span class="lg:hidden">Key figures, activity over time, profile completeness and top companies.</span>
+            Twelve new contacts last week, three birthdays coming up and an old friend you have not called since
+            spring. One look, and your week has a plan.
           </p>
           <ul class={checks}>
-            <CheckItem tone="dark"
-              >Connections and notes over <span class="max-lg:hidden">7 days to 1 year</span><span class="lg:hidden"
-                >time</span
-              ></CheckItem
-            >
-            <CheckItem tone="dark">Profile completeness at a glance</CheckItem>
-            <CheckItem tone="dark">Top companies and gender split</CheckItem>
+            <CheckItem tone="dark">Who deserves a call this week</CheckItem>
+            <CheckItem tone="dark">Birthdays, before it’s too late</CheckItem>
+            <CheckItem tone="dark">How your network grows over time</CheckItem>
           </ul>
         </div>
         <div class="visual">
@@ -150,17 +141,15 @@ const checks =
       <div class="row row-flip">
         <div class="copy">
           <p class={eyebrow}>Review</p>
-          <h3 class={heading}>Fill the gaps,<br />one contact at a time.</h3>
+          <h3 class={heading}>Ten minutes, a coffee,<br />ten complete profiles.</h3>
           <p class={body}>
-            <span class="max-lg:hidden"
-              >Review shows the barest profiles first. Collect points, hit your daily goal and pick up on any
-              device.</span
-            ><span class="lg:hidden">The barest profiles first. Collect points and hit your daily goal.</span>
+            Review starts with the people you know least about. Points and a daily goal turn the chore into a game, like
+            a fitness app for your memory.
           </p>
           <ul class={checks}>
-            <CheckItem tone="dark">Daily goal and points</CheckItem>
-            <CheckItem tone="dark">Enter saves and opens the next contact</CheckItem>
-            <CheckItem tone="dark">Progress syncs across devices</CheckItem>
+            <CheckItem tone="dark">Starts with the emptiest profiles</CheckItem>
+            <CheckItem tone="dark">Points and a daily goal</CheckItem>
+            <CheckItem tone="dark">Pick up where you left off, on any device</CheckItem>
           </ul>
         </div>
         <div class="visual">
@@ -182,30 +171,27 @@ const checks =
         <li class="point">
           <span class="point-tile"><img src={keyboardIcon} alt="" width="24" height="24" /></span>
           <div class="flex flex-col gap-1 lg:gap-3">
-            <h3 class="font-display text-h4 text-inverse">Keyboard first</h3>
+            <h3 class="font-display text-h4 text-inverse">Shortcuts</h3>
             <p class="text-body-s text-inverse/70 lg:text-body-m">
-              N adds a note, C marks contacted, S snoozes, D closes a follow-up.
+              We speed you up with shortcuts. Your mouse can take a break.
             </p>
           </div>
         </li>
         <li class="point">
           <span class="point-tile"><img src={cardIcon} alt="" width="24" height="24" /></span>
           <div class="flex flex-col gap-1 lg:gap-3">
-            <h3 class="font-display text-h4 text-inverse">Card scan by upload</h3>
+            <h3 class="font-display text-h4 text-inverse">Drop a card</h3>
             <p class="text-body-s text-inverse/70 lg:text-body-m">
-              Drag and drop, paste or upload a business card<span class="max-lg:hidden"
-                >, and review only what needs a decision</span
-              >.
+              Drag a photo of a business card into the browser. Diktafon fills in the rest.
             </p>
           </div>
         </li>
         <li class="point">
           <span class="point-tile"><img src={webIcon} alt="" width="24" height="24" /></span>
           <div class="flex flex-col gap-1 lg:gap-3">
-            <h3 class="font-display text-h4 text-inverse">Made for the browser</h3>
+            <h3 class="font-display text-h4 text-inverse">Always in sync</h3>
             <p class="text-body-s text-inverse/70 lg:text-body-m">
-              Every page and <span class="max-lg:hidden">every </span>contact has its own link. Back and forward just
-              work.
+              Fix a typo on your desktop and your phone knows it too.
             </p>
           </div>
         </li>
